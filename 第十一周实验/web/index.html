@@ -1,0 +1,82 @@
+<!doctype html>
+<!--
+  教学说明：本文件用于实现本周实验中与该文件对应的可运行功能。
+  阅读时先确认输入与路径，再观察核心处理和输出；修改后应重新运行对应步骤。
+-->
+
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本地多模态理解与生成实验室</title><link rel="stylesheet" href="/web/styles.css"></head>
+<body><div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">M</span><div><strong>MULTIMODAL LAB</strong><small>第十一周 · 理解与生成</small></div></div>
+    <nav>
+      <button class="nav-item active" data-target="overview"><span>01</span>能力与边界</button>
+      <button class="nav-item" data-target="vision"><span>02</span>通用看图</button>
+      <button class="nav-item" data-target="ocr"><span>03</span>OCR 与文档</button>
+      <button class="nav-item" data-target="multi"><span>04</span>多图比较</button>
+      <button class="nav-item" data-target="chart"><span>05</span>图表分析</button>
+      <button class="nav-item" data-target="spatial"><span>06</span>空间推理</button>
+      <button class="nav-item" data-target="video"><span>07</span>视频抽帧</button>
+      <button class="nav-item" data-target="image-gen"><span>08</span>文字生成图像</button>
+      <button class="nav-item" data-target="speech-gen"><span>09</span>文字生成语音</button>
+      <button class="nav-item" data-target="project"><span>10</span>记录与项目</button>
+    </nav><div class="privacy"><strong>LOCAL FIRST</strong><span>理解与生成均在本机运行</span></div>
+  </aside>
+  <main><header class="topbar"><div><p class="eyebrow">QWEN2.5-VL-3B · Q4_K_M</p><h1 id="page-title">能力与边界</h1></div><div class="status-group"><span class="status-dot" id="server-dot"></span><span id="server-status">连接中</span><span class="pill" id="model-status">模型检查中</span></div></header>
+
+    <section class="panel active" id="overview" data-title="能力与边界">
+      <div class="hero"><div><p class="kicker">UNDERSTAND · GENERATE · COMPARE</p><h2>先让模型理解视觉输入，再用专用模型生成图片与语音。</h2><p>Qwen2.5-VL 负责六种视觉理解任务；Janus-Pro-1B 负责文字生成图像；Piper 负责文字生成中文语音。三类模型各自承担擅长的输入输出方向。</p></div><div class="model-orbit"><div class="core">MM<br><small>LOCAL</small></div><span class="orb o1">TXT</span><span class="orb o2">IMG</span><span class="orb o3">OCR</span><span class="orb o4">WAV</span></div></div>
+      <div class="metric-row"><article><strong>3.2G</strong><span>视觉理解模型体积</span></article><article><strong>8</strong><span>可运行玩法</span></article><article><strong>10</strong><span>完整功能页面</span></article><article><strong>3</strong><span>本地模型后端</span></article></div>
+      <div class="cap-grid"><article class="cap"><b>场景</b><h3>物体 · 属性 · 关系</h3><p>从画面提取对象、颜色、数量、动作与位置。</p></article><article class="cap"><b>文档</b><h3>OCR · 字段 · JSON</h3><p>把海报和截图转成带缺失值规则的结构化结果。</p></article><article class="cap"><b>生成图像</b><h3>文字 · 视觉 token · 图片</h3><p>Janus-Pro-1B 逐个预测视觉 token，再解码为图片。</p></article><article class="cap"><b>生成语音</b><h3>文字 · 音素 · 波形</h3><p>Piper 把中文转换为音素序列，再合成为 WAV 音频。</p></article></div>
+      <div class="hardware card"><div><span class="label">本机状态</span><h3 id="hardware-title">正在读取环境…</h3><p id="hardware-detail">请稍候</p></div><div class="gauge"><span id="vram-gauge"></span></div></div>
+    </section>
+
+    <section class="panel" id="vision" data-title="通用图片理解">
+      <div class="section-lead"><div><span class="chapter">PLAY 01</span><h2>先看懂整体，再追问局部证据。</h2><p>对象识别只是起点；答案必须包含数量、颜色、布局、可读文字和不确定项。</p></div><img src="/samples/风景.webp" alt="自然场景样例"></div>
+      <div class="workspace card" data-lab="vision" data-samples="风景.webp"><div class="input-side"><label>任务指令</label><textarea>先用一句话概括画面，再列出主要对象、颜色、数量、空间关系和可读文字。主要对象最多列12类，同类物体合并描述并给出大致数量，不要逐个编号，不要重复列出同一对象；不确定处明确标注。回答保持简洁。</textarea><label>上传图片</label><input type="file" accept="image/*" multiple><div class="sample-note">推荐示例：风景.webp、桌面.png、商品或设备照片</div><button class="run">运行通用看图</button></div><div class="output-side"><div class="output-head"><span>VISUAL DESCRIPTION</span><em>等待运行</em></div><pre>模型回答将在这里显示。</pre></div></div>
+    </section>
+
+    <section class="panel" id="ocr" data-title="OCR 与视觉结构化提取">
+      <div class="section-lead text-only"><div><span class="chapter">PLAY 02</span><h2>把图片中的文字和视觉事实整理成稳定结构。</h2><p>字段不绑定活动海报；不同场景可以沿用同一外层 JSON 结构，再填写各自识别到的内容。</p></div></div>
+      <div class="workspace card" data-lab="ocr" data-samples="poster.png"><div class="input-side"><label>任务指令</label><textarea>先判断整张图片的类型，再识别文字和可核验视觉信息，仅输出一个合法 JSON 对象。若输入是网页或软件界面截图，只提取界面自身的标题、导航、按钮、输入标签和状态信息，忽略截图中嵌入的示例图片、缩略图以及历史模型回答区域；若输入是海报、票据或表单，则提取其主要字段。固定使用 scene_type、summary、fields、text_blocks、uncertain_items；fields 最多10项，每项必须包含 name、value、type、evidence，name 必须唯一；看不清的 value 填 null。输出完 JSON 后立即结束。</textarea><label>上传图片</label><input type="file" accept="image/*"><div class="sample-note">推荐示例：poster.png、票据或表单照片、软件界面截图</div><button class="run">运行结构化提取</button></div><div class="output-side"><div class="output-head"><span>STRUCTURED JSON</span><em>等待运行</em></div><pre>结构化结果将在这里显示。</pre></div></div>
+    </section>
+
+    <section class="panel" id="multi" data-title="多图片比较">
+      <div class="section-lead"><div><span class="chapter">PLAY 03</span><h2>跨图比较，但每条结论都要标来源。</h2><p>同时输入两张或更多图片，区分共同点、差异点和不可比较项。</p></div><img src="/samples/chart.png" alt="多图样例"></div>
+      <div class="workspace card" data-lab="multi" data-samples="poster.png,chart.png"><div class="input-side"><label>任务指令</label><textarea>将输入依次编号为图1、图2。分别概括主题，再给出共同点、差异点和不可比较项；每条结论必须标注来源图片。</textarea><label>上传图片（选择后替换课堂样例）</label><input type="file" accept="image/*" multiple><div class="sample-note">课堂样例：poster.png + chart.png；选择文件后仅分析上传内容</div><button class="run">运行多图比较</button></div><div class="output-side"><div class="output-head"><span>CROSS-IMAGE EVIDENCE</span><em>等待运行</em></div><pre>跨图证据将在这里显示。</pre></div></div>
+    </section>
+
+    <section class="panel" id="chart" data-title="图表与数据分析">
+      <div class="section-lead"><div><span class="chapter">PLAY 04</span><h2>从像素读数值，再完成定量问题。</h2><p>要求模型先转录数据表，再计算极值、差值与排序，便于逐步核对。</p></div><img src="/samples/chart.png" alt="柱状图样例"></div>
+      <div class="workspace card" data-lab="chart" data-samples="chart.png"><div class="input-side"><label>任务指令</label><textarea>图表图片已经随本消息提供，必须直接读取图片，不要要求用户再次提供数据。先识别标题、图例、坐标轴、类别和图中标注的数值，再整理为“类别-数值”表；随后给出最大值、最小值、极差和从高到低排序。若某个数值看不清，标注估计范围或无法确认，但仍需完成其余可读内容。</textarea><label>上传图表</label><input type="file" accept="image/*"><div class="sample-note">课堂样例：chart.png；也可上传柱状图、折线图、饼图或表格截图</div><button class="run">运行图表分析</button></div><div class="output-side"><div class="output-head"><span>CHART REASONING</span><em>等待运行</em></div><pre>数据与计算将在这里显示。</pre></div></div>
+    </section>
+
+    <section class="panel" id="spatial" data-title="空间与视觉推理">
+      <div class="section-lead"><div><span class="chapter">PLAY 05</span><h2>把“看见什么”推进到“它们如何排列”。</h2><p>验证上下、左右、包含、相邻与计数，不依赖另一个大模型评分。</p></div><img src="/samples/poster.png" alt="空间推理样例"></div>
+      <div class="workspace card" data-lab="spatial" data-samples="poster.png"><div class="input-side"><label>任务指令</label><textarea>先列出画面中的主要对象或文字区域，再描述它们之间的上下、左右、包含、相邻、重叠或远近关系。至少给出5条“对象A—关系—对象B”的结论，并说明可直接核验的画面依据；不确定的关系单独标注。</textarea><label>上传图片</label><input type="file" accept="image/*"><div class="sample-note">课堂样例：poster.png；也可上传场景、设备、页面布局或示意图</div><button class="run">运行空间推理</button></div><div class="output-side"><div class="output-head"><span>SPATIAL RELATIONS</span><em>等待运行</em></div><pre>空间关系将在这里显示。</pre></div></div>
+    </section>
+
+    <section class="panel" id="video" data-title="视频抽帧与时序">
+      <div class="section-lead text-only"><div><span class="chapter">PLAY 06</span><h2>小模型也能玩视频：先抽帧，再做多图时序。</h2><p>后端均匀抽取 6 帧，按顺序交给模型。这里只分析画面变化，不读取音轨。</p></div><div class="timeline"><span>RED</span><b></b><span>GREEN</span><b></b><span>BLUE</span><b></b><span>YELLOW</span></div></div>
+      <div class="workspace card" data-lab="video" data-samples="sequence_silent.mp4"><div class="input-side"><label>任务指令</label><textarea>这些图片按时间顺序抽取自同一短视频。先概括视频中的主要对象和过程，再按帧号列出关键事件、状态变化和转场位置；每条结论注明“当前帧直接可见”或“根据相邻帧推断”。不要推测音频内容。</textarea><label>上传短视频</label><input type="file" accept="video/*"><div class="sample-note">课堂样例：sequence_silent.mp4 · 均匀抽取6帧；也可上传其他短视频</div><button class="run">运行视频抽帧</button></div><div class="output-side"><div class="output-head"><span>FRAME TIMELINE</span><em>等待运行</em></div><pre>时序分析将在这里显示。</pre></div></div>
+    </section>
+
+    <section class="panel" id="image-gen" data-title="文字生成图像">
+      <div class="section-lead text-only"><div><span class="chapter">PLAY 07 · JANUS-PRO-1B</span><h2>将文字条件逐步转换为视觉 token，再解码成图片。</h2><p>本模块一次只生成一张 384×384 图片，以降低 4GB 显存压力。相同提示词与随机种子便于复现实验结果。</p></div><div class="generation-symbol">TXT<br><b>→</b><br>IMG</div></div>
+      <div class="workspace generation-workspace card" data-generation="image"><div class="input-side"><label>图像提示词</label><textarea>雨夜的大学校园，湿润路面倒映蓝色和橙色霓虹灯，一名撑透明伞的学生走向图书馆，电影感构图，细节清晰。</textarea><div class="example-row"><button class="example" data-example="雨夜的大学校园，湿润路面倒映蓝色和橙色霓虹灯，一名撑透明伞的学生走向图书馆，电影感构图，细节清晰。">例1：雨夜校园</button><button class="example" data-example="一张扁平矢量风格的信息图：中央是一枚蓝色人工智能芯片，周围连接文字、图像、语音和视频四种模态，浅色背景，布局简洁。">例2：多模态信息图</button></div><label>随机种子</label><input class="seed-input" type="number" value="42" min="0" max="2147483647"><div class="sample-note">首次使用前运行“下载扩展生成模型.ps1”；首次生成需要加载模型，等待时间较长。</div><button class="run-generation">生成图片</button></div><div class="output-side"><div class="output-head"><span>GENERATED IMAGE</span><em>等待运行</em></div><div class="media-placeholder">生成图片将在这里显示。</div><img class="generated-image" alt="Janus-Pro 生成结果" hidden></div></div>
+    </section>
+
+    <section class="panel" id="speech-gen" data-title="文字生成语音">
+      <div class="section-lead text-only"><div><span class="chapter">PLAY 08 · PIPER</span><h2>把文字转成音素序列，再由声学模型合成中文波形。</h2><p>Piper 使用 ONNX Runtime 在 CPU 上运行，不占用视觉模型显存；页面会保留可播放的 WAV 文件。</p></div><div class="generation-symbol">TXT<br><b>→</b><br>WAV</div></div>
+      <div class="workspace generation-workspace card" data-generation="speech"><div class="input-side"><label>待合成文字</label><textarea>欢迎进入第十一周多模态实验。本模块把中文文字转换为可以直接播放的语音。</textarea><div class="example-row"><button class="example" data-example="欢迎进入第十一周多模态实验。本模块把中文文字转换为可以直接播放的语音。">例1：实验导语</button><button class="example" data-example="图像理解回答的是画面中有什么；生成模型则根据文字描述，创造新的图片或声音。">例2：概念说明</button></div><label>语速系数</label><select class="speed-input"><option value="0.85">较快（0.85）</option><option value="1.0" selected>正常（1.00）</option><option value="1.2">较慢（1.20）</option></select><div class="sample-note">系数越大，合成语速越慢；本模块不调用显卡。</div><button class="run-generation">生成语音</button></div><div class="output-side"><div class="output-head"><span>GENERATED SPEECH</span><em>等待运行</em></div><div class="media-placeholder">生成语音将在这里显示。</div><audio class="generated-audio" controls hidden></audio></div></div>
+    </section>
+
+    <section class="panel" id="project" data-title="实验记录与项目接入">
+      <div class="section-lead text-only"><div><span class="chapter">MEASURE + SHIP</span><h2>从试玩走到可复现：保存输入、耗时、输出和证据来源。</h2><p>不要只展示“模型好像看懂了”；用受控样例、字段准确率、数值误差和推理时间形成定量记录。</p></div><button class="secondary" id="refresh-results">刷新记录</button></div>
+      <div class="dashboard-grid"><div class="card stat"><span>已保存实验</span><strong id="result-count">0</strong></div><div class="card stat"><span>本地样例</span><strong id="sample-count">0</strong></div><div class="card stat"><span>本地模型</span><strong>1</strong></div></div>
+      <div class="card table-card"><table><thead><tr><th>实验</th><th>输入来源</th><th>推理/s</th><th>回答字符</th></tr></thead><tbody id="result-body"><tr><td colspan="4">尚无真实推理记录</td></tr></tbody></table></div>
+      <div class="flow-grid"><article><span>01</span><h3>受控输入</h3><p>限制格式、张数与分辨率</p></article><article><span>02</span><h3>视觉任务</h3><p>明确字段与输出结构</p></article><article><span>03</span><h3>Qwen2.5-VL</h3><p>本地 3B Q4 推理</p></article><article><span>04</span><h3>程序核验</h3><p>精确匹配、数值误差、耗时</p></article><article><span>05</span><h3>项目行动</h3><p>检索、表单或智能体工具</p></article></div>
+    </section>
+  </main>
+</div><div class="toast" id="toast"></div><script src="/web/app.js?v=20260902-3"></script></body></html>

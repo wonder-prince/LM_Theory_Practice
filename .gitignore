@@ -7,3 +7,16 @@ venv/
 .env.*
 !.env.example
 api_profiles.ps1
+
+# 新增实验的下载权重和本机运行产物
+第十一周实验/models/
+第十一周实验/outputs/
+第十三周实验/outputs/
+第十四周实验/outputs/
+
+# 视频素材保留在本机，避免上传大型二进制文件
+第十一周实验/samples/*.mp4
+第十一周实验/samples/*.mov
+第十一周实验/samples/*.mkv
+第十一周实验/samples/*.avi
+第十一周实验/samples/*.webm

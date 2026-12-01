@@ -1,0 +1,11 @@
+# Janus 代码仓库使用 --no-deps 安装，防止覆盖现有 CUDA 版 PyTorch。
+transformers>=4.38.2,<4.53
+timm>=0.9.16
+accelerate>=0.30
+sentencepiece>=0.1.96
+attrdict>=2.0.1
+einops>=0.7
+Pillow>=10
+numpy>=1.26
+huggingface_hub>=0.24
+piper-tts[zh]>=1.3,<2
