@@ -1,0 +1,760 @@
+{
+  "processed_tasks": 50,
+  "expected_tasks": 50,
+  "complete": true,
+  "base_same_tasks": {
+    "tasks": 50,
+    "correct": 19,
+    "accuracy": 0.38,
+    "matched_fields": 568,
+    "total_fields": 1134,
+    "field_accuracy": 0.5008818342151675,
+    "tool_calls": 393,
+    "successful_tool_calls": 260,
+    "tool_success_rate": 0.6615776081424937,
+    "tool_error_codes": {
+      "INVALID_ARGUMENT": 32,
+      "TRANSACTION_UNAVAILABLE": 101
+    },
+    "stop_reasons": {
+      "completed": 19,
+      "timeout": 1,
+      "decision_budget": 19,
+      "submission_rejected": 11
+    },
+    "elapsed_seconds": 10243.869999999999
+  },
+  "sft": {
+    "tasks": 50,
+    "correct": 43,
+    "accuracy": 0.86,
+    "matched_fields": 1043,
+    "total_fields": 1134,
+    "field_accuracy": 0.9197530864197531,
+    "tool_calls": 589,
+    "successful_tool_calls": 586,
+    "tool_success_rate": 0.9949066213921901,
+    "tool_error_codes": {
+      "TRANSACTION_UNAVAILABLE": 3
+    },
+    "stop_reasons": {
+      "completed": 45,
+      "timeout": 1,
+      "decision_budget": 3,
+      "api_error:INVALID_LOCAL_TOOL_CALL": 1
+    },
+    "elapsed_seconds": 11895.077000000001
+  },
+  "full_baseline": {
+    "tasks": 50,
+    "correct": 19,
+    "accuracy": 0.38,
+    "matched_fields": 568,
+    "total_fields": 1134,
+    "field_accuracy": 0.5008818342151675,
+    "tool_calls": 393,
+    "successful_tool_calls": 260,
+    "tool_success_rate": 0.6615776081424937,
+    "tool_error_codes": {
+      "INVALID_ARGUMENT": 32,
+      "TRANSACTION_UNAVAILABLE": 101
+    },
+    "stop_reasons": {
+      "completed": 19,
+      "timeout": 1,
+      "decision_budget": 19,
+      "submission_rejected": 11
+    },
+    "elapsed_seconds": 10243.869999999999
+  },
+  "delta_percentage_points": 48.0,
+  "gained": [
+    "468468e59dc4ee94b5a2c0c5da79e4bc",
+    "479170a1ca62896400a0e197f6b2fdeb",
+    "d2b7626c6102419a57fc610c02142024",
+    "57fa52b1095d682898df7fa9d77ec043",
+    "cffa67df53c4fdefeabe3a84dbe67ae1",
+    "6d55f5c4bbf5103dbba06e87cac23b9c",
+    "74a7fa70d9396ddf3d5ac116e84017da",
+    "c4f31b0cd50d13bde1a9b4eb712008dc",
+    "1e9c2bdb06a0d03adfc9f4a70b9819b6",
+    "d2b82257bd75cfa1b5ff7e950720c472",
+    "8edf039760facb291bb29f04aa0bc78d",
+    "12a128e47de3108008b89af120c4d872",
+    "6f4bb6548af752085cd0d16ac602d440",
+    "73345cbf2c62fcbde7e5ebfc212ad29f",
+    "d2382b88ade3ed723fda39ea95ad50f5",
+    "4ac9079cd1a9a6e4f188c19fbab1a43a",
+    "fb0a91987e06dd6996b831fc7a3d9ed1",
+    "035929229afc58f1cf56283b97daecbd",
+    "fe24f5375fed04e7472a53d33c16a262",
+    "6ae2b64ff8bae46b5b50aa337ff5fcd2",
+    "c30f0286048da88d1ed30e915fb97033",
+    "4c77bf5bb2f45b005286192ffad584f0",
+    "7ceb1db6f097025c0d80ec6faff76a88",
+    "71bf919b9f8768e6932b17b6233317c3"
+  ],
+  "regressed": [],
+  "by_mode": {
+    "period_batch": {
+      "base": {
+        "tasks": 22,
+        "correct": 0,
+        "accuracy": 0.0,
+        "matched_fields": 232,
+        "total_fields": 770,
+        "field_accuracy": 0.3012987012987013,
+        "tool_calls": 227,
+        "successful_tool_calls": 138,
+        "tool_success_rate": 0.6079295154185022,
+        "tool_error_codes": {
+          "TRANSACTION_UNAVAILABLE": 89
+        },
+        "stop_reasons": {
+          "timeout": 1,
+          "decision_budget": 19,
+          "submission_rejected": 2
+        },
+        "elapsed_seconds": 5017.826999999999
+      },
+      "sft": {
+        "tasks": 22,
+        "correct": 17,
+        "accuracy": 0.7727272727272727,
+        "matched_fields": 683,
+        "total_fields": 770,
+        "field_accuracy": 0.887012987012987,
+        "tool_calls": 341,
+        "successful_tool_calls": 341,
+        "tool_success_rate": 1.0,
+        "tool_error_codes": {},
+        "stop_reasons": {
+          "timeout": 1,
+          "completed": 19,
+          "decision_budget": 1,
+          "api_error:INVALID_LOCAL_TOOL_CALL": 1
+        },
+        "elapsed_seconds": 7124.062999999998
+      }
+    },
+    "single_order": {
+      "base": {
+        "tasks": 28,
+        "correct": 19,
+        "accuracy": 0.6785714285714286,
+        "matched_fields": 336,
+        "total_fields": 364,
+        "field_accuracy": 0.9230769230769231,
+        "tool_calls": 166,
+        "successful_tool_calls": 122,
+        "tool_success_rate": 0.7349397590361446,
+        "tool_error_codes": {
+          "INVALID_ARGUMENT": 32,
+          "TRANSACTION_UNAVAILABLE": 12
+        },
+        "stop_reasons": {
+          "completed": 19,
+          "submission_rejected": 9
+        },
+        "elapsed_seconds": 5226.042999999999
+      },
+      "sft": {
+        "tasks": 28,
+        "correct": 26,
+        "accuracy": 0.9285714285714286,
+        "matched_fields": 360,
+        "total_fields": 364,
+        "field_accuracy": 0.989010989010989,
+        "tool_calls": 248,
+        "successful_tool_calls": 245,
+        "tool_success_rate": 0.9879032258064516,
+        "tool_error_codes": {
+          "TRANSACTION_UNAVAILABLE": 3
+        },
+        "stop_reasons": {
+          "completed": 26,
+          "decision_budget": 2
+        },
+        "elapsed_seconds": 4771.013999999999
+      }
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "21c3d4e5a0614191e11d55713232e4db",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 422.625,
+      "sft_seconds": 561.641,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "bf813189fc6640c45b548696cc9b4219",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "timeout",
+      "sft_stop_reason": "timeout",
+      "base_seconds": 1000.281,
+      "sft_seconds": 1000.11,
+      "sft_failure_reasons": [
+        "REFERENCE_MISMATCH",
+        "RUN_NOT_COMPLETED"
+      ]
+    },
+    {
+      "task_id": "ed909817f48b358af93551a9f0c7751a",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 56.0,
+      "sft_seconds": 354.625,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "468468e59dc4ee94b5a2c0c5da79e4bc",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 77.875,
+      "sft_seconds": 833.781,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "5fc8bf28eec5253836d17a8fb1ed18da",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "decision_budget",
+      "base_seconds": 658.593,
+      "sft_seconds": 449.578,
+      "sft_failure_reasons": [
+        "REFERENCE_MISMATCH",
+        "RUN_NOT_COMPLETED"
+      ]
+    },
+    {
+      "task_id": "479170a1ca62896400a0e197f6b2fdeb",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 125.719,
+      "sft_seconds": 490.578,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "7f997d6ed7aa6422de146a5b31739cf0",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 134.406,
+      "sft_seconds": 106.016,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "3ddbe5aad5849a4d24754cdbc8498bc7",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "decision_budget",
+      "base_seconds": 116.172,
+      "sft_seconds": 919.906,
+      "sft_failure_reasons": [
+        "REFERENCE_MISMATCH",
+        "RUN_NOT_COMPLETED"
+      ]
+    },
+    {
+      "task_id": "d2b7626c6102419a57fc610c02142024",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 185.468,
+      "sft_seconds": 156.578,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "434488fe8701e3af19135e318acc42ca",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 81.891,
+      "sft_seconds": 131.531,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "57fa52b1095d682898df7fa9d77ec043",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 114.453,
+      "sft_seconds": 351.812,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "8a91d6131c96cfd5abf66c6bd985f2f6",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 99.172,
+      "sft_seconds": 111.406,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "cffa67df53c4fdefeabe3a84dbe67ae1",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 365.89,
+      "sft_seconds": 165.266,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "bd5d5f9c3276a58df77a2419a5efad6c",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 343.859,
+      "sft_seconds": 115.546,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "6d55f5c4bbf5103dbba06e87cac23b9c",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 613.844,
+      "sft_seconds": 177.172,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "75216dd2720419476f3d29de0d924992",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 155.391,
+      "sft_seconds": 128.844,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "8cd876aedfccd2c3e723c499c8ca29ba",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 109.171,
+      "sft_seconds": 199.297,
+      "sft_failure_reasons": [
+        "REFERENCE_MISMATCH"
+      ]
+    },
+    {
+      "task_id": "330a87c29959c593780eacca69429c78",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 121.375,
+      "sft_seconds": 114.328,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "f18646ac434add104caf416811a73193",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 164.5,
+      "sft_seconds": 109.343,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "e77a7d0e9aa1818c036bbec6afafbcb6",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "api_error:INVALID_LOCAL_TOOL_CALL",
+      "base_seconds": 214.016,
+      "sft_seconds": 81.312,
+      "sft_failure_reasons": [
+        "MISSING_STRUCTURED_SUBMISSION",
+        "RUN_NOT_COMPLETED"
+      ]
+    },
+    {
+      "task_id": "74a7fa70d9396ddf3d5ac116e84017da",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 225.234,
+      "sft_seconds": 455.063,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "c4f31b0cd50d13bde1a9b4eb712008dc",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 105.485,
+      "sft_seconds": 175.297,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "30a7a37087ff15f5fc67b95c6eaba71e",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 104.75,
+      "sft_seconds": 165.656,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "1e9c2bdb06a0d03adfc9f4a70b9819b6",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 163.859,
+      "sft_seconds": 216.75,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "d06f45da76c85fcfc23c4e286e2e14d6",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 69.313,
+      "sft_seconds": 95.437,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "d2b82257bd75cfa1b5ff7e950720c472",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 159.875,
+      "sft_seconds": 202.219,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "8edf039760facb291bb29f04aa0bc78d",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 237.469,
+      "sft_seconds": 115.844,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "01b486c3b0d11490d9b3d0369b87ebd4",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 320.437,
+      "sft_seconds": 171.891,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "04e52fd7f0d95f9b37f1bc9759c00f0d",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 165.515,
+      "sft_seconds": 144.281,
+      "sft_failure_reasons": [
+        "REFERENCE_MISMATCH"
+      ]
+    },
+    {
+      "task_id": "77d7162fc3232d686b084d11504819d3",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 130.343,
+      "sft_seconds": 93.0,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "12a128e47de3108008b89af120c4d872",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 54.422,
+      "sft_seconds": 185.954,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "6f4bb6548af752085cd0d16ac602d440",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 249.047,
+      "sft_seconds": 121.766,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "73345cbf2c62fcbde7e5ebfc212ad29f",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 694.656,
+      "sft_seconds": 186.047,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "68296c053f8f16b2ad8a6d0f86b3c06a",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 90.187,
+      "sft_seconds": 123.359,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "d2382b88ade3ed723fda39ea95ad50f5",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 197.984,
+      "sft_seconds": 222.719,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "4ac9079cd1a9a6e4f188c19fbab1a43a",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 267.437,
+      "sft_seconds": 172.86,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "a7e6681e1d9210bd8266050c2521dfda",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 72.14,
+      "sft_seconds": 100.609,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "fb0a91987e06dd6996b831fc7a3d9ed1",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 238.657,
+      "sft_seconds": 191.687,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "035929229afc58f1cf56283b97daecbd",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 171.672,
+      "sft_seconds": 100.281,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "fe24f5375fed04e7472a53d33c16a262",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 80.187,
+      "sft_seconds": 186.219,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "ebe4143e309a9a9038e50351c7ab085c",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": false,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "decision_budget",
+      "base_seconds": 220.687,
+      "sft_seconds": 187.328,
+      "sft_failure_reasons": [
+        "REFERENCE_MISMATCH",
+        "RUN_NOT_COMPLETED"
+      ]
+    },
+    {
+      "task_id": "6ae2b64ff8bae46b5b50aa337ff5fcd2",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 70.11,
+      "sft_seconds": 180.438,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "d270f3bb50f36763edbe7164838994a0",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 156.766,
+      "sft_seconds": 94.641,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "c30f0286048da88d1ed30e915fb97033",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 51.437,
+      "sft_seconds": 400.093,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "eb9a2829dc13548b19b940cb0ae39d0e",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 77.375,
+      "sft_seconds": 89.125,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "884760a57d04feae53a54d836898f65f",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 94.031,
+      "sft_seconds": 119.625,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "4c77bf5bb2f45b005286192ffad584f0",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 69.641,
+      "sft_seconds": 417.094,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "e4687b3effc9622e2070c12b75a65212",
+      "mode": "single_order",
+      "base_correct": true,
+      "sft_correct": true,
+      "base_stop_reason": "completed",
+      "sft_stop_reason": "completed",
+      "base_seconds": 66.484,
+      "sft_seconds": 107.796,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "7ceb1db6f097025c0d80ec6faff76a88",
+      "mode": "period_batch",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "decision_budget",
+      "sft_stop_reason": "completed",
+      "base_seconds": 228.578,
+      "sft_seconds": 196.031,
+      "sft_failure_reasons": []
+    },
+    {
+      "task_id": "71bf919b9f8768e6932b17b6233317c3",
+      "mode": "single_order",
+      "base_correct": false,
+      "sft_correct": true,
+      "base_stop_reason": "submission_rejected",
+      "sft_stop_reason": "completed",
+      "base_seconds": 249.391,
+      "sft_seconds": 117.297,
+      "sft_failure_reasons": []
+    }
+  ],
+  "limits": [
+    "同题历史基模对照，核心源码、任务和环境哈希已另行核对；不是同期重复实验。",
+    "验证集参与了checkpoint选择；不是独立留出测试成绩。",
+    "评分覆盖结构化方案和工具调用；不完整评分中文报告、证据表述和复核理由。"
+  ],
+  "full_validation_tasks": 50,
+  "prefix_only": false
+}

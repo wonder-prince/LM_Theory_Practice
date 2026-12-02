@@ -1,0 +1,17 @@
+{
+  "train_runtime": 21233.5573,
+  "train_samples_per_second": 0.125,
+  "train_steps_per_second": 0.008,
+  "total_flos": 2.585662578169897e+17,
+  "train_loss": 0.22182614187754335,
+  "epoch": 3.0,
+  "eval_loss": 0.1115260124206543,
+  "eval_runtime": 421.4099,
+  "eval_samples_per_second": 0.513,
+  "eval_steps_per_second": 0.513,
+  "max_adapter_weight_delta": 0.009797804057598114,
+  "global_step": 168,
+  "best_checkpoint": "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_qwen3_4b_20261128_run1\\checkpoint-168",
+  "best_eval_loss": 0.1115260124206543,
+  "peak_allocated_mib": 8991.14
+}

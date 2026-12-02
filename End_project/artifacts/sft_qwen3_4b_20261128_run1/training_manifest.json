@@ -1,0 +1,736 @@
+{
+  "config": {
+    "model_dir": "D:\\All_ws\\LM_Theory_Practice\\End_project\\models\\Qwen3-4B-Instruct-2507",
+    "train_file": "D:\\All_ws\\LM_Theory_Practice\\End_project\\datasets\\sft\\train.jsonl",
+    "val_file": "D:\\All_ws\\LM_Theory_Practice\\End_project\\datasets\\sft\\val.jsonl",
+    "output_dir": "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_qwen3_4b_20261128_run1",
+    "max_length": 12288,
+    "min_train_tasks": 150,
+    "num_train_epochs": 3,
+    "learning_rate": 0.0001,
+    "per_device_train_batch_size": 1,
+    "gradient_accumulation_steps": 16,
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "warmup_ratio": 0.03,
+    "weight_decay": 0.01,
+    "seed": 20261128,
+    "logging_steps": 1,
+    "cpu_threads": 4
+  },
+  "max_steps": null,
+  "smoke_longest": false,
+  "selected_task_ids": {
+    "train": [
+      "004498f4b987f7c1cc9c26a813678d7a",
+      "009984893f2c08fae0e4ea20f7fdd875",
+      "014c5eebe904ee0c0a0f8732c2741578",
+      "023cbe7c36be1a01aa9af6e3d6b6a049",
+      "0626c385521bbb012ada16abc439f0bf",
+      "08e36b24e717319f898cad47e59ccbe5",
+      "0af7ca9ae5e65f588a3c31b11dc5081f",
+      "0bca3a3e42da5d169a708c036e997293",
+      "0cec04c8bc215fc5399bc6cb1169ce1f",
+      "0d38417add90f380bcdc3a35bb3851b7",
+      "0d79f989c8dc5180789452cbef7254c9",
+      "0dadc3b262cdf4279fa16df44ad8c487",
+      "0e05b4ea98f5f777b383e069a19166d7",
+      "13869287c3252483bda9d0a2d5f7fbd2",
+      "14fb7f8f7347952c67832eda8ea3d4d3",
+      "16fe749ca38b5889e065c2c50112b1af",
+      "17263a164e08b9fa3f329c725e33bec2",
+      "17d4f6a4a390111657167f6e8591fcc4",
+      "1b38412cd6ecb4f4eaa5f9adf9690f37",
+      "1c8264af5b333c249a9d3e2e5ba937e5",
+      "1d9db831c24dd34b1398025d76e18f4e",
+      "1fe4652afd59fbc87608771a7bfab936",
+      "1fed33af143e18b41c5ebc9d51e95493",
+      "23b5732219287c12bd2654ce629c4dfd",
+      "253ac5451d740042ce7420fe82cc25b3",
+      "2637dde7e6fd05ec4d90eef6f724f942",
+      "264f7e9b232b8cba296cd5dd87a3cb79",
+      "27802dcc3a39843146408b931ef41e12",
+      "2a1bf3e33b183d8a9028b26fedd0f209",
+      "2acb6ef6ae27cfcef021bf5e6cf03b16",
+      "2be163c96f7969b4d4d891eb47090fc0",
+      "2d7b028fed0f9f129547288e084be81c",
+      "2fbaf75027e59fce0ad9a2398f8a44d5",
+      "31e7a5062702b4ca710ed947e3d933e3",
+      "32959858c9d0f88341bf346bb640e488",
+      "3342695675820c09aaeb6980a7689cfd",
+      "34cbe5449c6d9a63a30de59b5a9e846f",
+      "3641ae55450fdbf2f393c9854da03c6b",
+      "36cd22c5e1c4c2cabe7bdc512ffb67d1",
+      "3a84b92020c586618b4b2de17427ea77",
+      "3ac6f41f77b241d925462e4d72f5a691",
+      "3d00c00581c686d37e68ab6b9ee9cc15",
+      "3d160fc14225bd8205978193b1d8841b",
+      "3f4dffa2753db9998d6a8f6fda179829",
+      "3fd15961a3f8c20eb201864e109063c1",
+      "403bb5a516a3ea59f613f0baab1a1f76",
+      "41e39856e5752eea10ba1d03eab0ae51",
+      "447902731d343584906a6115f904201f",
+      "464084853f64fce9f25e556059d0c8ad",
+      "53aeb1e2ad5d1dc4c137b2fa13af63e0",
+      "54b476ce8f55bd55116b18e2758dd05f",
+      "576f00aa55dc5a279de9a8c522a71837",
+      "58e7d1acd0dc7d935273649d2af144ff",
+      "5ae58f97f2ef336888f2d3dbbbe24ed1",
+      "5b110496d127e93bf96bb9f0da025f43",
+      "5d95b2aa52a459356508cc0b1f3b83fb",
+      "60822aeaf2f7691d99da29d2de09c1c4",
+      "61a13b4f94a812606219e3c479fe2dbf",
+      "6246c8348eec8ffacf2123ece7683b6d",
+      "62485c6d0a155d556a21a08a236aebd9",
+      "628521b7633824075dc8abed6d13749e",
+      "63dc4c9f94efc325410555354682fe3e",
+      "65aa59f1041b47e2e9a7b016dc547cf1",
+      "69c4e2ef94fe0ef04406c3975cd48c85",
+      "6b46bff47b1d21ebae9289bb53134bc0",
+      "6d72c854999d4d2327cc6568abcf167f",
+      "6ddcaa3b65c9a421f9872d2754ae38db",
+      "6f933dbb041b61d9abc62b45f9a3be62",
+      "704bcb7d3b40f9cc32793a1856738824",
+      "71996863f1be4b05d73ffcd0ff6b04e6",
+      "7460cb9ebcf2719619de81f15b414af5",
+      "763273888ff14d758082b99ed66f5cb2",
+      "772a48eca5eb41fc94decbd2c97630ff",
+      "780034bcce0a0b653b7c7e9cc3c333f8",
+      "7802093eb74142cadc1da05e516a0d4d",
+      "78528b05e04baaaddd4051468863d06c",
+      "7955bc30d9f97c873f233bb2583b6cfb",
+      "7aa1658583b0fc9c4703cdc8611ccfa7",
+      "7e9a92dd5d260d6e8e9a8013370325fc",
+      "7f602b9b0e0db8ef721ef94481f2eff1",
+      "7f7905621dbac89dc9911987dd8fad8d",
+      "804470d7316148fcffce38912b44ef42",
+      "81e4757f0733db944421e002858653ef",
+      "83de32a7f4dbf8ee77eaf92020ebaf0c",
+      "84e18091fa611654369ecd7a706ae49c",
+      "86bca934b3fca21e38c080a203b9bfe5",
+      "88ce208332e588b4e4920beca78a4253",
+      "8a6d7077f7b9d265cb55965aa521a4ce",
+      "8b59e4840e9402538df7046711ee6231",
+      "8b852463395f17e00ebf9a1aeae8d512",
+      "8ef6d11716ad8c25fc4ceaab13c2998c",
+      "8f3b5984e492994bbce6b1a1fe7709f7",
+      "8f4ddf62276bc5db37526d05de5fb08c",
+      "8f5ce137edf4cbda2804062b111d0507",
+      "914ab4ffdd5fe6fc5cec5b9e52e6e8f3",
+      "91af4d56fb433f5db2afd2926e9b126f",
+      "924f505c4106bb068e70ee7f09312d33",
+      "93dc252b88e7573ea39561f44c61f3ed",
+      "93dcf1df8df718f969eccc9c15ef9380",
+      "946db5b1c2d262539e0aa9ef5a4b365a",
+      "96a54618d57a32a29139334a144bdd9d",
+      "97f3cc26766bd1fae9a2828153e5566a",
+      "982412569e09285927053ccfa7e15169",
+      "994b105642be61ec99887d7c7f972c3f",
+      "9f963a34c7f3b2bbdf769a8ef93ecd1b",
+      "a018428f12f8da53ce77e24927cb95fe",
+      "a1c82077e5e2ba39aa16b1a16bc9f084",
+      "a322f023f37ab9b33834f80de8f961f1",
+      "a4530cb04ff61cefe421635d740628d1",
+      "a680fc729b2c91b18c1086db5f7e995b",
+      "a76ce90db6626a5b5a8cf3ee5c95e874",
+      "a893a4ef2b94846d04cde88b9838f6f1",
+      "ac5a0d1c60837e4319e49608b7fb36d6",
+      "adb4b756d1a6c1566613a2a86dc868f8",
+      "aee76808b79da2ee89493f6d45232bb7",
+      "b38b1e52840ae55e13bf7a0d59d40dc3",
+      "b412155c0623fd1441a997926961d4d4",
+      "b47fbae2e86c27c332aa9ea2d7074a9d",
+      "b9b0eecba3d657ba00b048f32b90278a",
+      "ba912a3b336da1ce02908d8dea26ac78",
+      "ba9bc9be7977e8f0d21cc65287f54d2b",
+      "bc1f70ac3938894f062ef0d6daa6297f",
+      "bd078c1945b4f5ddc8d8ab05d437d3ef",
+      "bda40df5317bbb1465ae2ffda43641f3",
+      "bef9c59463437be3fb4ae44235005464",
+      "bf28418b3a98d34e7c5c637435d80cca",
+      "c0d65fddd6ce101704ff73fa4383eba4",
+      "c0fd5a6701b55fb33d0db15085cd1c8f",
+      "c20f3f2f655d458d6298ab4924903059",
+      "c280438eff1884ea3c06675eb17cfea3",
+      "c49d7bee795bdd4ccbe83e2b66d77dc2",
+      "c791feb566d21b1a46467ae81c79d087",
+      "c97a4ec339ff39123e3768f21f5c4886",
+      "ca57407fc443f51a58903fb058acb049",
+      "cf8d352f039789260baaa8f5fa136bd0",
+      "d1be28b008f116ea964f28f98ca6d719",
+      "d1f6b29ada8b943292174fb9cc427901",
+      "d3b81ebe3584e127d689e655b8731c15",
+      "d599286a1f977813fd20cf5c98709fe6",
+      "d6d2144f19c407f62e625f685d898600",
+      "d9405b13869d591ec6bd96df17fc4adf",
+      "dac8d4ace8ee8c59451f621852df6fc5",
+      "dbbc5e468f42ae78777b83fd53a96142",
+      "dcc6b474c83968132c3539d75c538a5a",
+      "de10548f2aefee92172cd3c5dbdae33c",
+      "e10ee8b6366d0cb1c81fd19b67364857",
+      "e3233bb9501ccac0d399ed19af9fc993",
+      "e468454d60a1adf169c93517055c7b2c",
+      "e6c154d19425ad962b6dec66580f2b4a",
+      "ed098b71958b88edc58378d324d3d96f",
+      "ed75742bc8c5b22250e10a25ec4d28ab",
+      "f2c4e42dca3fbfb74a51f18ee83b2c67",
+      "f2d891646170669ef1f6204ee0e71212",
+      "f3736d3412b8c7ea271659ceeabd054a",
+      "f3c95789ace1a9542c5d6baed2eac902",
+      "f615fb236ff752348831f0c927f644ee",
+      "f6b9aba74389e00718a95fea71c40eab",
+      "f8036d41190c30d7d6c2e52c6b2ce606",
+      "fa23765dba5c2cfdb4cfcfc8a1067d30",
+      "fa95f057e993f0b70943bcfca079bab1"
+    ],
+    "val": [
+      "01b486c3b0d11490d9b3d0369b87ebd4",
+      "12a128e47de3108008b89af120c4d872",
+      "21c3d4e5a0614191e11d55713232e4db",
+      "30a7a37087ff15f5fc67b95c6eaba71e",
+      "330a87c29959c593780eacca69429c78",
+      "434488fe8701e3af19135e318acc42ca",
+      "468468e59dc4ee94b5a2c0c5da79e4bc",
+      "479170a1ca62896400a0e197f6b2fdeb",
+      "4ac9079cd1a9a6e4f188c19fbab1a43a",
+      "4c77bf5bb2f45b005286192ffad584f0",
+      "57fa52b1095d682898df7fa9d77ec043",
+      "68296c053f8f16b2ad8a6d0f86b3c06a",
+      "6ae2b64ff8bae46b5b50aa337ff5fcd2",
+      "6d55f5c4bbf5103dbba06e87cac23b9c",
+      "6f4bb6548af752085cd0d16ac602d440",
+      "71bf919b9f8768e6932b17b6233317c3",
+      "73345cbf2c62fcbde7e5ebfc212ad29f",
+      "74a7fa70d9396ddf3d5ac116e84017da",
+      "75216dd2720419476f3d29de0d924992",
+      "77d7162fc3232d686b084d11504819d3",
+      "7ceb1db6f097025c0d80ec6faff76a88",
+      "7f997d6ed7aa6422de146a5b31739cf0",
+      "884760a57d04feae53a54d836898f65f",
+      "8edf039760facb291bb29f04aa0bc78d",
+      "a7e6681e1d9210bd8266050c2521dfda",
+      "bd5d5f9c3276a58df77a2419a5efad6c",
+      "bf813189fc6640c45b548696cc9b4219",
+      "c30f0286048da88d1ed30e915fb97033",
+      "c4f31b0cd50d13bde1a9b4eb712008dc",
+      "cffa67df53c4fdefeabe3a84dbe67ae1",
+      "d06f45da76c85fcfc23c4e286e2e14d6",
+      "d2382b88ade3ed723fda39ea95ad50f5",
+      "d270f3bb50f36763edbe7164838994a0",
+      "d2b82257bd75cfa1b5ff7e950720c472",
+      "e4687b3effc9622e2070c12b75a65212",
+      "eb9a2829dc13548b19b940cb0ae39d0e",
+      "ed909817f48b358af93551a9f0c7751a",
+      "f18646ac434add104caf416811a73193",
+      "fe24f5375fed04e7472a53d33c16a262"
+    ]
+  },
+  "data": {
+    "train": {
+      "tasks": 160,
+      "decisions": 886,
+      "max_tokens": 10804,
+      "supervised_tokens": 344525
+    },
+    "val": {
+      "tasks": 39,
+      "decisions": 216,
+      "max_tokens": 10227,
+      "supervised_tokens": 83940
+    }
+  },
+  "versions": {
+    "torch": "2.5.0+cu118",
+    "transformers": "4.55.4",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "bitsandbytes": "0.47.0",
+    "numpy": "1.24.4",
+    "langgraph": "1.2.24"
+  },
+  "source_hashes": {
+    "agent_runtime.py": "8a5acab430965ee5b62e34c4d72f55448947a6ba6ab2ebe939a6944c7263f62f",
+    "business_tools.py": "901bd76bf12424a25c6ae2623b731deb179138fac88c64be73a0d940ccc5f07f",
+    "evaluation.py": "460eb71f183de58306a0ecec383a495bdd238e6ddefd1db1d31dcd0373a2e1b3",
+    "sft_data.py": "2d99d6fb289e7424ea96e2eaa31fbadae3ee8e840164687b22ae67ec7d9e7995"
+  },
+  "base_model_signature": {
+    "config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "download_manifest.json": "2fa7edfdcb1758ee0686750ffdc0c6019139ad982906f7a44b58bf077c7ca083",
+    "generation_config.json": "835fffe355c9438e7a25be099b3fccaa98350b83451f9fd2d99512e74f1ade48",
+    "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "model-00001-of-00003.safetensors": "75311d91bb08cf0b882913da464a1e722a31fb44db35208663487efb7a3d8ed6",
+    "model-00002-of-00003.safetensors": "0b48adbb1f60e901153d91907ba11ce63bd4b8b584482e730f48808d055dfba1",
+    "model-00003-of-00003.safetensors": "7dd39ccca5e4de123c74c14af44c9bf2eb75df33b4614382af0134528e060d5d",
+    "model.safetensors.index.json": "d6c42883a895dfef5b0080ed2116a1bcd764f558406b98923d675978a1abf29c",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "training_source_hashes": {
+    "scripts/train_sft.py": "9aef305318f40933c14e600b3fcda4f858a801327fdccf1b85a09b66e61b0af2",
+    "sft_training.py": "ab92f1d145ff1363f791fe586cd9cb3d625ca1aadf47b17b2c32e198f03a7db4",
+    "sft_loss.py": "d0155cf0358e1fa4a03a093b61d3dda26b8e3268cdedb4d4ccef604be7f59c94",
+    "local_model_backend.py": "2ee7f4e4547c7045f4b2b6027e5d7dd5d6feb14ad5f308a01b30a89859677211",
+    "scripts/run_local_qwen.py": "e642ca643a2fc193eb25332ea1d3a114e8503dca75972c960aa0779342599524"
+  },
+  "python": "3.11.10 | packaged by Anaconda, Inc. | (main, Oct  3 2024, 07:22:26) [MSC v.1929 64 bit (AMD64)]",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda": "11.8",
+  "started_at": "2026-11-28T01:41:09.883792+08:00",
+  "purpose": "sft",
+  "selection": "lowest validation assistant-token loss; no held-out test access",
+  "data_manifests": {
+    "train": {
+      "split": "train",
+      "accepted_tasks": 160,
+      "decisions": 886,
+      "task_ids": [
+        "004498f4b987f7c1cc9c26a813678d7a",
+        "009984893f2c08fae0e4ea20f7fdd875",
+        "014c5eebe904ee0c0a0f8732c2741578",
+        "023cbe7c36be1a01aa9af6e3d6b6a049",
+        "0626c385521bbb012ada16abc439f0bf",
+        "08e36b24e717319f898cad47e59ccbe5",
+        "0af7ca9ae5e65f588a3c31b11dc5081f",
+        "0bca3a3e42da5d169a708c036e997293",
+        "0cec04c8bc215fc5399bc6cb1169ce1f",
+        "0d38417add90f380bcdc3a35bb3851b7",
+        "0d79f989c8dc5180789452cbef7254c9",
+        "0dadc3b262cdf4279fa16df44ad8c487",
+        "0e05b4ea98f5f777b383e069a19166d7",
+        "13869287c3252483bda9d0a2d5f7fbd2",
+        "14fb7f8f7347952c67832eda8ea3d4d3",
+        "16fe749ca38b5889e065c2c50112b1af",
+        "17263a164e08b9fa3f329c725e33bec2",
+        "17d4f6a4a390111657167f6e8591fcc4",
+        "1b38412cd6ecb4f4eaa5f9adf9690f37",
+        "1c8264af5b333c249a9d3e2e5ba937e5",
+        "1d9db831c24dd34b1398025d76e18f4e",
+        "1fe4652afd59fbc87608771a7bfab936",
+        "1fed33af143e18b41c5ebc9d51e95493",
+        "23b5732219287c12bd2654ce629c4dfd",
+        "253ac5451d740042ce7420fe82cc25b3",
+        "2637dde7e6fd05ec4d90eef6f724f942",
+        "264f7e9b232b8cba296cd5dd87a3cb79",
+        "27802dcc3a39843146408b931ef41e12",
+        "2a1bf3e33b183d8a9028b26fedd0f209",
+        "2acb6ef6ae27cfcef021bf5e6cf03b16",
+        "2be163c96f7969b4d4d891eb47090fc0",
+        "2d7b028fed0f9f129547288e084be81c",
+        "2fbaf75027e59fce0ad9a2398f8a44d5",
+        "31e7a5062702b4ca710ed947e3d933e3",
+        "32959858c9d0f88341bf346bb640e488",
+        "3342695675820c09aaeb6980a7689cfd",
+        "34cbe5449c6d9a63a30de59b5a9e846f",
+        "3641ae55450fdbf2f393c9854da03c6b",
+        "36cd22c5e1c4c2cabe7bdc512ffb67d1",
+        "3a84b92020c586618b4b2de17427ea77",
+        "3ac6f41f77b241d925462e4d72f5a691",
+        "3d00c00581c686d37e68ab6b9ee9cc15",
+        "3d160fc14225bd8205978193b1d8841b",
+        "3f4dffa2753db9998d6a8f6fda179829",
+        "3fd15961a3f8c20eb201864e109063c1",
+        "403bb5a516a3ea59f613f0baab1a1f76",
+        "41e39856e5752eea10ba1d03eab0ae51",
+        "447902731d343584906a6115f904201f",
+        "464084853f64fce9f25e556059d0c8ad",
+        "53aeb1e2ad5d1dc4c137b2fa13af63e0",
+        "54b476ce8f55bd55116b18e2758dd05f",
+        "576f00aa55dc5a279de9a8c522a71837",
+        "58e7d1acd0dc7d935273649d2af144ff",
+        "5ae58f97f2ef336888f2d3dbbbe24ed1",
+        "5b110496d127e93bf96bb9f0da025f43",
+        "5d95b2aa52a459356508cc0b1f3b83fb",
+        "60822aeaf2f7691d99da29d2de09c1c4",
+        "61a13b4f94a812606219e3c479fe2dbf",
+        "6246c8348eec8ffacf2123ece7683b6d",
+        "62485c6d0a155d556a21a08a236aebd9",
+        "628521b7633824075dc8abed6d13749e",
+        "63dc4c9f94efc325410555354682fe3e",
+        "65aa59f1041b47e2e9a7b016dc547cf1",
+        "69c4e2ef94fe0ef04406c3975cd48c85",
+        "6b46bff47b1d21ebae9289bb53134bc0",
+        "6d72c854999d4d2327cc6568abcf167f",
+        "6ddcaa3b65c9a421f9872d2754ae38db",
+        "6f933dbb041b61d9abc62b45f9a3be62",
+        "704bcb7d3b40f9cc32793a1856738824",
+        "71996863f1be4b05d73ffcd0ff6b04e6",
+        "7460cb9ebcf2719619de81f15b414af5",
+        "763273888ff14d758082b99ed66f5cb2",
+        "772a48eca5eb41fc94decbd2c97630ff",
+        "780034bcce0a0b653b7c7e9cc3c333f8",
+        "7802093eb74142cadc1da05e516a0d4d",
+        "78528b05e04baaaddd4051468863d06c",
+        "7955bc30d9f97c873f233bb2583b6cfb",
+        "7aa1658583b0fc9c4703cdc8611ccfa7",
+        "7e9a92dd5d260d6e8e9a8013370325fc",
+        "7f602b9b0e0db8ef721ef94481f2eff1",
+        "7f7905621dbac89dc9911987dd8fad8d",
+        "804470d7316148fcffce38912b44ef42",
+        "81e4757f0733db944421e002858653ef",
+        "83de32a7f4dbf8ee77eaf92020ebaf0c",
+        "84e18091fa611654369ecd7a706ae49c",
+        "86bca934b3fca21e38c080a203b9bfe5",
+        "88ce208332e588b4e4920beca78a4253",
+        "8a6d7077f7b9d265cb55965aa521a4ce",
+        "8b59e4840e9402538df7046711ee6231",
+        "8b852463395f17e00ebf9a1aeae8d512",
+        "8ef6d11716ad8c25fc4ceaab13c2998c",
+        "8f3b5984e492994bbce6b1a1fe7709f7",
+        "8f4ddf62276bc5db37526d05de5fb08c",
+        "8f5ce137edf4cbda2804062b111d0507",
+        "914ab4ffdd5fe6fc5cec5b9e52e6e8f3",
+        "91af4d56fb433f5db2afd2926e9b126f",
+        "924f505c4106bb068e70ee7f09312d33",
+        "93dc252b88e7573ea39561f44c61f3ed",
+        "93dcf1df8df718f969eccc9c15ef9380",
+        "946db5b1c2d262539e0aa9ef5a4b365a",
+        "96a54618d57a32a29139334a144bdd9d",
+        "97f3cc26766bd1fae9a2828153e5566a",
+        "982412569e09285927053ccfa7e15169",
+        "994b105642be61ec99887d7c7f972c3f",
+        "9f963a34c7f3b2bbdf769a8ef93ecd1b",
+        "a018428f12f8da53ce77e24927cb95fe",
+        "a1c82077e5e2ba39aa16b1a16bc9f084",
+        "a322f023f37ab9b33834f80de8f961f1",
+        "a4530cb04ff61cefe421635d740628d1",
+        "a680fc729b2c91b18c1086db5f7e995b",
+        "a76ce90db6626a5b5a8cf3ee5c95e874",
+        "a893a4ef2b94846d04cde88b9838f6f1",
+        "ac5a0d1c60837e4319e49608b7fb36d6",
+        "adb4b756d1a6c1566613a2a86dc868f8",
+        "aee76808b79da2ee89493f6d45232bb7",
+        "b38b1e52840ae55e13bf7a0d59d40dc3",
+        "b412155c0623fd1441a997926961d4d4",
+        "b47fbae2e86c27c332aa9ea2d7074a9d",
+        "b9b0eecba3d657ba00b048f32b90278a",
+        "ba912a3b336da1ce02908d8dea26ac78",
+        "ba9bc9be7977e8f0d21cc65287f54d2b",
+        "bc1f70ac3938894f062ef0d6daa6297f",
+        "bd078c1945b4f5ddc8d8ab05d437d3ef",
+        "bda40df5317bbb1465ae2ffda43641f3",
+        "bef9c59463437be3fb4ae44235005464",
+        "bf28418b3a98d34e7c5c637435d80cca",
+        "c0d65fddd6ce101704ff73fa4383eba4",
+        "c0fd5a6701b55fb33d0db15085cd1c8f",
+        "c20f3f2f655d458d6298ab4924903059",
+        "c280438eff1884ea3c06675eb17cfea3",
+        "c49d7bee795bdd4ccbe83e2b66d77dc2",
+        "c791feb566d21b1a46467ae81c79d087",
+        "c97a4ec339ff39123e3768f21f5c4886",
+        "ca57407fc443f51a58903fb058acb049",
+        "cf8d352f039789260baaa8f5fa136bd0",
+        "d1be28b008f116ea964f28f98ca6d719",
+        "d1f6b29ada8b943292174fb9cc427901",
+        "d3b81ebe3584e127d689e655b8731c15",
+        "d599286a1f977813fd20cf5c98709fe6",
+        "d6d2144f19c407f62e625f685d898600",
+        "d9405b13869d591ec6bd96df17fc4adf",
+        "dac8d4ace8ee8c59451f621852df6fc5",
+        "dbbc5e468f42ae78777b83fd53a96142",
+        "dcc6b474c83968132c3539d75c538a5a",
+        "de10548f2aefee92172cd3c5dbdae33c",
+        "e10ee8b6366d0cb1c81fd19b67364857",
+        "e3233bb9501ccac0d399ed19af9fc993",
+        "e468454d60a1adf169c93517055c7b2c",
+        "e6c154d19425ad962b6dec66580f2b4a",
+        "ed098b71958b88edc58378d324d3d96f",
+        "ed75742bc8c5b22250e10a25ec4d28ab",
+        "f2c4e42dca3fbfb74a51f18ee83b2c67",
+        "f2d891646170669ef1f6204ee0e71212",
+        "f3736d3412b8c7ea271659ceeabd054a",
+        "f3c95789ace1a9542c5d6baed2eac902",
+        "f615fb236ff752348831f0c927f644ee",
+        "f6b9aba74389e00718a95fea71c40eab",
+        "f8036d41190c30d7d6c2e52c6b2ce606",
+        "fa23765dba5c2cfdb4cfcfc8a1067d30",
+        "fa95f057e993f0b70943bcfca079bab1"
+      ],
+      "rejected": [
+        {
+          "task_id": "a12db82b23f58c30e0e29095be4489c8",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "460f661f900f5390875004e94dae694b",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "422d2e9f71b1e98c9122a055d70de64f",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "a1d45671f5511926a3c74bd9ad22377d",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "1214fcb6793c905942e742c6ae439e58",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "2bd2ed8dd5408033f6c93540fa91b5c1",
+          "reason": "独立参考答案核验失败"
+        },
+        {
+          "task_id": "30e17eb490f075f17a3d1e41c8679e15",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "62aaa8cba21499a6f5e77de881e405ff",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "be6c0ef995e0513d28ed5112e1464a4c",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "064df1f0e4e1c2e8f89c1962c1c67729",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "a1fe8095e24e37c0acf60ceb22eaf12e",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "7875ed8c4562abc8874b6a57a8cc8f4f",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "637509b09b836040a9c8789f3f92ddef",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "a72a111f350ce09b03a4a78dfb316522",
+          "reason": "独立参考答案核验失败"
+        },
+        {
+          "task_id": "2e3a0bbf8b7fda01c5f1826e54261795",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "3d3191c67ce0b1a75b7267b4879c445a",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "5fbdd1db110495ebd8275610a8f98077",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "ead9696179132623ab458abd2bdec1a8",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "7e4076a14af687374cea54b732ba9f0e",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "5bbb050b751d0589de6db8a10787968c",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "d7d5fbeafd5724732fa25ae599192cc1",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "5f0470efa091b6138ab8b56e4f0fe031",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "cc535b9594b3661019a97265560b1032",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "048f91f62f06b9c9c822d48d5b1b22e2",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "9c2dcc1aaf5f1cae75518dec9b2ef1b6",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "1ebff03a38a906a3a763d22d8d1aecb9",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "b9e8cbb200b39fcf299101129c82d8ff",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "737365cb2daac612ea6a4ba712821e03",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "a48ea2a3d20235f0fac70aecfdd0c7c7",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "3e982733aea5776da39d83b6637e4a63",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "d1334e7b3977032930f830544881beee",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "ce9ed6c7983941f41f3e65b1c1e9a778",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "6326dc93583a3b649fa27d98dfaf60a1",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "bc416db2fb846117daf2909c3ef82e58",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "5e5d90f352df11778a940cd419fd779d",
+          "reason": "独立参考答案核验失败"
+        },
+        {
+          "task_id": "f4946c29e58b2c1d2c07d779bfc8fcd7",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "658b671857b3ce22bbf75420bb6a4ffa",
+          "reason": "独立参考答案核验失败"
+        },
+        {
+          "task_id": "29d96c1d37926d8d5e14fdc881be8244",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "be12a72f54897969b770a448e342f639",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "f5def3252a7acf70df1a8a5520293af6",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        }
+      ],
+      "sources": {
+        "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_teacher_pilot_20261128_0123\\traces.json": "8e523c9200cebec93057c527fc48351f6b3859d4500685b953ef58604f7abff1",
+        "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_teacher_train_20261128_0130\\traces.json": "0b274e299609a617afc3723b86d06c51adc17e98a429be4b2820ba3f5c5a9939"
+      },
+      "source_hashes": {
+        "agent_runtime.py": "8a5acab430965ee5b62e34c4d72f55448947a6ba6ab2ebe939a6944c7263f62f",
+        "business_tools.py": "901bd76bf12424a25c6ae2623b731deb179138fac88c64be73a0d940ccc5f07f",
+        "evaluation.py": "460eb71f183de58306a0ecec383a495bdd238e6ddefd1db1d31dcd0373a2e1b3",
+        "sft_data.py": "2d99d6fb289e7424ea96e2eaa31fbadae3ee8e840164687b22ae67ec7d9e7995"
+      },
+      "supervision": "last assistant only; full history; no truncation",
+      "limits": "自动核验结构化方案和工具回执；中文叙述与证据表述仍需人工审阅",
+      "data_sha256": "8076bcdedbefd91e10ea561fac2c83353f6d7b8dade32b435bbc5a4968dcc0e3"
+    },
+    "val": {
+      "split": "val",
+      "accepted_tasks": 39,
+      "decisions": 216,
+      "task_ids": [
+        "01b486c3b0d11490d9b3d0369b87ebd4",
+        "12a128e47de3108008b89af120c4d872",
+        "21c3d4e5a0614191e11d55713232e4db",
+        "30a7a37087ff15f5fc67b95c6eaba71e",
+        "330a87c29959c593780eacca69429c78",
+        "434488fe8701e3af19135e318acc42ca",
+        "468468e59dc4ee94b5a2c0c5da79e4bc",
+        "479170a1ca62896400a0e197f6b2fdeb",
+        "4ac9079cd1a9a6e4f188c19fbab1a43a",
+        "4c77bf5bb2f45b005286192ffad584f0",
+        "57fa52b1095d682898df7fa9d77ec043",
+        "68296c053f8f16b2ad8a6d0f86b3c06a",
+        "6ae2b64ff8bae46b5b50aa337ff5fcd2",
+        "6d55f5c4bbf5103dbba06e87cac23b9c",
+        "6f4bb6548af752085cd0d16ac602d440",
+        "71bf919b9f8768e6932b17b6233317c3",
+        "73345cbf2c62fcbde7e5ebfc212ad29f",
+        "74a7fa70d9396ddf3d5ac116e84017da",
+        "75216dd2720419476f3d29de0d924992",
+        "77d7162fc3232d686b084d11504819d3",
+        "7ceb1db6f097025c0d80ec6faff76a88",
+        "7f997d6ed7aa6422de146a5b31739cf0",
+        "884760a57d04feae53a54d836898f65f",
+        "8edf039760facb291bb29f04aa0bc78d",
+        "a7e6681e1d9210bd8266050c2521dfda",
+        "bd5d5f9c3276a58df77a2419a5efad6c",
+        "bf813189fc6640c45b548696cc9b4219",
+        "c30f0286048da88d1ed30e915fb97033",
+        "c4f31b0cd50d13bde1a9b4eb712008dc",
+        "cffa67df53c4fdefeabe3a84dbe67ae1",
+        "d06f45da76c85fcfc23c4e286e2e14d6",
+        "d2382b88ade3ed723fda39ea95ad50f5",
+        "d270f3bb50f36763edbe7164838994a0",
+        "d2b82257bd75cfa1b5ff7e950720c472",
+        "e4687b3effc9622e2070c12b75a65212",
+        "eb9a2829dc13548b19b940cb0ae39d0e",
+        "ed909817f48b358af93551a9f0c7751a",
+        "f18646ac434add104caf416811a73193",
+        "fe24f5375fed04e7472a53d33c16a262"
+      ],
+      "rejected": [
+        {
+          "task_id": "5fc8bf28eec5253836d17a8fb1ed18da",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "3ddbe5aad5849a4d24754cdbc8498bc7",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "d2b7626c6102419a57fc610c02142024",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "8a91d6131c96cfd5abf66c6bd985f2f6",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "8cd876aedfccd2c3e723c499c8ca29ba",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "e77a7d0e9aa1818c036bbec6afafbcb6",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "1e9c2bdb06a0d03adfc9f4a70b9819b6",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "04e52fd7f0d95f9b37f1bc9759c00f0d",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "fb0a91987e06dd6996b831fc7a3d9ed1",
+          "reason": "存在未执行或失败的工具动作，整条轨迹不纳入正例"
+        },
+        {
+          "task_id": "035929229afc58f1cf56283b97daecbd",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        },
+        {
+          "task_id": "ebe4143e309a9a9038e50351c7ab085c",
+          "reason": "存在业务核验失败的助手动作，需纠正后重新采集"
+        }
+      ],
+      "sources": {
+        "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_teacher_val_20261128_0130\\traces.json": "097dfad17d55cf58fcbaf69cd7b745e78f680ce4e5518cb376b867c12ae7b960"
+      },
+      "source_hashes": {
+        "agent_runtime.py": "8a5acab430965ee5b62e34c4d72f55448947a6ba6ab2ebe939a6944c7263f62f",
+        "business_tools.py": "901bd76bf12424a25c6ae2623b731deb179138fac88c64be73a0d940ccc5f07f",
+        "evaluation.py": "460eb71f183de58306a0ecec383a495bdd238e6ddefd1db1d31dcd0373a2e1b3",
+        "sft_data.py": "2d99d6fb289e7424ea96e2eaa31fbadae3ee8e840164687b22ae67ec7d9e7995"
+      },
+      "supervision": "last assistant only; full history; no truncation",
+      "limits": "自动核验结构化方案和工具回执；中文叙述与证据表述仍需人工审阅",
+      "data_sha256": "821e511b73b9976f465da53f18ed849f511970497d0b6b1a60f5075854b091e0"
+    }
+  }
+}

@@ -40,11 +40,21 @@ def parse_tool_output(text):
 class LocalQwenBackend:
     kind = 'local_transformers'
 
-    def __init__(self, model_dir, max_context=8192, max_new_tokens=1024):
+    def __init__(self, model_dir, max_context=8192, max_new_tokens=1024, adapter_dir=None):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
         self.model_dir = Path(model_dir).resolve()
+        self.adapter_dir = Path(adapter_dir).resolve() if adapter_dir else None
+        self.adapter_sha256 = None
+        self.training_purpose = None
+        if self.adapter_dir:
+            from sft_training import adapter_signature, model_signature
+            manifest = json.loads((self.adapter_dir / 'training_manifest.json').read_text(encoding='utf-8'))
+            if manifest['base_model_signature'] != model_signature(self.model_dir):
+                raise ValueError('适配器训练所用基座/tokenizer与当前模型不一致')
+            self.adapter_sha256 = adapter_signature(self.adapter_dir)
+            self.training_purpose = manifest['purpose']
         self.max_context, self.max_new_tokens = max_context, max_new_tokens
         if not torch.cuda.is_available():
             raise RuntimeError('CUDA 不可用，请先验证 GPU 环境')
@@ -58,6 +68,10 @@ class LocalQwenBackend:
         self.model = AutoModelForCausalLM.from_pretrained(
             self.model_dir, local_files_only=True, quantization_config=config,
             torch_dtype=torch.bfloat16, device_map={'': 0}, attn_implementation='sdpa')
+        if self.adapter_dir:
+            from peft import PeftModel
+            self.model = PeftModel.from_pretrained(self.model, self.adapter_dir, is_trainable=False,
+                                                  local_files_only=True)
         self.model.eval()
         # 本入口使用贪心解码，清除权重附带的采样参数以避免逐轮警告。
         for key in ('temperature', 'top_p', 'top_k'):
@@ -73,7 +87,10 @@ class LocalQwenBackend:
                 'cpu_threads': torch.get_num_threads(),
                 'max_context': self.max_context, 'max_new_tokens': self.max_new_tokens,
                 'peak_allocated_mib': round(torch.cuda.max_memory_allocated() / 1024**2, 2),
-                'trained_weights_verified': False}
+                'profile': 'sft' if self.adapter_dir else 'base',
+                'adapter_dir': str(self.adapter_dir) if self.adapter_dir else None,
+                'adapter_sha256': self.adapter_sha256, 'training_purpose': self.training_purpose,
+                'trained_weights_verified': bool(self.adapter_dir)}
 
     def sanitize(self, value):
         return value

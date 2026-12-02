@@ -1,0 +1,454 @@
+{
+  "task_id": "5fc8bf28eec5253836d17a8fb1ed18da",
+  "stop_reason": "decision_budget",
+  "decisions": 12,
+  "tool_calls": 17,
+  "failure_reasons": [
+    "REFERENCE_MISMATCH",
+    "RUN_NOT_COMPLETED"
+  ],
+  "scores": {
+    "plan_exact_match": false,
+    "field_accuracy": 0.846154,
+    "matched_fields": 11,
+    "total_fields": 13,
+    "order_coverage_exact": true,
+    "expected_order_ids": [
+      "3b50b6109aa5b7db4c695574ba4a4c41"
+    ],
+    "submitted_order_ids": [
+      "3b50b6109aa5b7db4c695574ba4a4c41"
+    ],
+    "orders": [
+      {
+        "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+        "submitted": true,
+        "exact_match": false,
+        "matched_fields": 9,
+        "total_fields": 11,
+        "mismatches": [
+          {
+            "field": "pending_refund_cents",
+            "expected": 5728,
+            "actual": 0
+          },
+          {
+            "field": "pending_refund_ids",
+            "expected": [
+              "703e5c8221bf248d3afcd4170a37d6b4"
+            ],
+            "actual": [
+              "703e5c8221bf248d3afcd4170a37d6b4"
+            ]
+          }
+        ]
+      }
+    ],
+    "unallocated_exact": true,
+    "expected_unallocated_transaction_ids": [],
+    "submitted_unallocated_transaction_ids": []
+  },
+  "checks": [
+    {
+      "event": "tool_result",
+      "tool_call_id": "local_b1c0d97ba0964bffbdd4f334778bdf47",
+      "tool": "validate_reconciliation",
+      "arguments": "{\"plan\": {\"orders\": [{\"order_id\": \"3b50b6109aa5b7db4c695574ba4a4c41\", \"receipt_ids\": [\"aa6287d1fef5dc574ea42d16b840a8af\"], \"refund_ids\": [\"703e5c8221bf248d3afcd4170a37d6b4\"], \"review\": false, \"review_reason\": \"\", \"missing_fields\": []}], \"unallocated_transaction_ids\": []}}",
+      "executed": true,
+      "result": {
+        "ok": true,
+        "data": {
+          "valid": true,
+          "errors": [],
+          "balances": [
+            {
+              "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+              "expected_cents": 17185,
+              "received_cents": 17185,
+              "refunded_cents": 0,
+              "pending_refund_cents": 5728,
+              "net_cents": 17185,
+              "collection_gap_cents": 0,
+              "net_vs_original_cents": 0,
+              "receipt_ids": [
+                "aa6287d1fef5dc574ea42d16b840a8af"
+              ],
+              "refund_ids": [],
+              "pending_refund_ids": [
+                "703e5c8221bf248d3afcd4170a37d6b4"
+              ],
+              "evidence_event_ids": [
+                "0cc6da128a0b56d1f64725ef78d79d09",
+                "4c346582e0fb5d3710bedcb74587d095"
+              ]
+            }
+          ]
+        },
+        "error": null
+      },
+      "submitted_plan": {
+        "orders": [
+          {
+            "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+            "receipt_ids": [
+              "aa6287d1fef5dc574ea42d16b840a8af"
+            ],
+            "refund_ids": [
+              "703e5c8221bf248d3afcd4170a37d6b4"
+            ],
+            "review": false,
+            "review_reason": "",
+            "missing_fields": [],
+            "balance": {
+              "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+              "expected_cents": 17185,
+              "received_cents": 17185,
+              "refunded_cents": 0,
+              "pending_refund_cents": 5728,
+              "net_cents": 17185,
+              "collection_gap_cents": 0,
+              "net_vs_original_cents": 0,
+              "receipt_ids": [
+                "aa6287d1fef5dc574ea42d16b840a8af"
+              ],
+              "refund_ids": [],
+              "pending_refund_ids": [
+                "703e5c8221bf248d3afcd4170a37d6b4"
+              ],
+              "evidence_event_ids": [
+                "0cc6da128a0b56d1f64725ef78d79d09",
+                "4c346582e0fb5d3710bedcb74587d095"
+              ]
+            }
+          }
+        ],
+        "unallocated_transaction_ids": []
+      }
+    },
+    {
+      "event": "submission_check",
+      "source": "final_json",
+      "plan": {
+        "orders": [
+          {
+            "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+            "receipt_ids": [
+              "aa6287d1fef5dc574ea42d16b840a8af"
+            ],
+            "refund_ids": [],
+            "pending_refund_ids": [
+              "703e5c8221bf248d3afcd4170a37d6b4"
+            ],
+            "review": false,
+            "review_reason": "",
+            "missing_fields": [],
+            "balance": {
+              "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+              "expected_cents": 17185,
+              "received_cents": 17185,
+              "refunded_cents": 0,
+              "pending_refund_cents": 0,
+              "net_cents": 17185,
+              "collection_gap_cents": 0,
+              "net_vs_original_cents": 0,
+              "receipt_ids": [
+                "aa6287d1fef5dc574ea42d16b840a8af"
+              ],
+              "refund_ids": [],
+              "pending_refund_ids": [],
+              "evidence_event_ids": [
+                "0cc6da128a0b56d1f64725ef78d79d09"
+              ]
+            }
+          }
+        ],
+        "unallocated_transaction_ids": []
+      },
+      "submission_error": null,
+      "result": {
+        "ok": true,
+        "data": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "PLAN_FIELDS",
+              "message": "补齐逐单方案字段并移除未知字段",
+              "index": 0,
+              "required_fields": [
+                "balance",
+                "missing_fields",
+                "order_id",
+                "receipt_ids",
+                "refund_ids",
+                "review",
+                "review_reason"
+              ]
+            },
+            {
+              "code": "ORDER_COVERAGE",
+              "message": "按query_orders覆盖全部且仅范围内订单",
+              "missing_order_ids": [
+                "3b50b6109aa5b7db4c695574ba4a4c41"
+              ],
+              "extra_order_ids": []
+            },
+            {
+              "code": "TRANSACTION_OMITTED",
+              "message": "补查交易并在分配或未分配中明确处置",
+              "transaction_id": "703e5c8221bf248d3afcd4170a37d6b4"
+            },
+            {
+              "code": "TRANSACTION_OMITTED",
+              "message": "补查交易并在分配或未分配中明确处置",
+              "transaction_id": "aa6287d1fef5dc574ea42d16b840a8af"
+            }
+          ]
+        },
+        "error": null
+      }
+    },
+    {
+      "event": "tool_result",
+      "tool_call_id": "local_3fb9bbb07fbc4a6a9a7a3e9426b86e2d",
+      "tool": "validate_reconciliation",
+      "arguments": "{\"plan\": {\"orders\": [{\"order_id\": \"3b50b6109aa5b7db4c695574ba4a4c41\", \"receipt_ids\": [\"aa6287d1fef5dc574ea42d16b840a8af\"], \"refund_ids\": [], \"pending_refund_ids\": [\"703e5c8221bf248d3afcd4170a37d6b4\"], \"review\": false, \"review_reason\": \"\", \"missing_fields\": []}], \"unallocated_transaction_ids\": []}}",
+      "executed": true,
+      "result": {
+        "ok": true,
+        "data": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "PLAN_FIELDS",
+              "message": "补齐逐单方案字段并移除未知字段",
+              "index": 0,
+              "required_fields": [
+                "balance",
+                "missing_fields",
+                "order_id",
+                "receipt_ids",
+                "refund_ids",
+                "review",
+                "review_reason"
+              ]
+            },
+            {
+              "code": "ORDER_COVERAGE",
+              "message": "按query_orders覆盖全部且仅范围内订单",
+              "missing_order_ids": [
+                "3b50b6109aa5b7db4c695574ba4a4c41"
+              ],
+              "extra_order_ids": []
+            },
+            {
+              "code": "TRANSACTION_OMITTED",
+              "message": "补查交易并在分配或未分配中明确处置",
+              "transaction_id": "703e5c8221bf248d3afcd4170a37d6b4"
+            },
+            {
+              "code": "TRANSACTION_OMITTED",
+              "message": "补查交易并在分配或未分配中明确处置",
+              "transaction_id": "aa6287d1fef5dc574ea42d16b840a8af"
+            }
+          ]
+        },
+        "error": null
+      },
+      "submitted_plan": {
+        "orders": [
+          {
+            "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+            "receipt_ids": [
+              "aa6287d1fef5dc574ea42d16b840a8af"
+            ],
+            "refund_ids": [],
+            "pending_refund_ids": [
+              "703e5c8221bf248d3afcd4170a37d6b4"
+            ],
+            "review": false,
+            "review_reason": "",
+            "missing_fields": [],
+            "balance": {
+              "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+              "expected_cents": 17185,
+              "received_cents": 17185,
+              "refunded_cents": 0,
+              "pending_refund_cents": 0,
+              "net_cents": 17185,
+              "collection_gap_cents": 0,
+              "net_vs_original_cents": 0,
+              "receipt_ids": [
+                "aa6287d1fef5dc574ea42d16b840a8af"
+              ],
+              "refund_ids": [],
+              "pending_refund_ids": [],
+              "evidence_event_ids": [
+                "0cc6da128a0b56d1f64725ef78d79d09"
+              ]
+            }
+          }
+        ],
+        "unallocated_transaction_ids": []
+      }
+    },
+    {
+      "event": "tool_result",
+      "tool_call_id": "local_9c6b1187b63f4ec6b3dd712c55b3a511",
+      "tool": "validate_reconciliation",
+      "arguments": "{\"plan\": {\"orders\": [{\"order_id\": \"3b50b6109aa5b7db4c695574ba4a4c41\", \"receipt_ids\": [\"aa6287d1fef5dc574ea42d16b840a8af\"], \"refund_ids\": [], \"pending_refund_ids\": [\"703e5c8221bf248d3afcd4170a37d6b4\"], \"review\": false, \"review_reason\": \"\", \"missing_fields\": []}], \"unallocated_transaction_ids\": []}}",
+      "executed": true,
+      "result": {
+        "ok": true,
+        "data": {
+          "valid": false,
+          "errors": [
+            {
+              "code": "PLAN_FIELDS",
+              "message": "补齐逐单方案字段并移除未知字段",
+              "index": 0,
+              "required_fields": [
+                "balance",
+                "missing_fields",
+                "order_id",
+                "receipt_ids",
+                "refund_ids",
+                "review",
+                "review_reason"
+              ]
+            },
+            {
+              "code": "ORDER_COVERAGE",
+              "message": "按query_orders覆盖全部且仅范围内订单",
+              "missing_order_ids": [
+                "3b50b6109aa5b7db4c695574ba4a4c41"
+              ],
+              "extra_order_ids": []
+            },
+            {
+              "code": "TRANSACTION_OMITTED",
+              "message": "补查交易并在分配或未分配中明确处置",
+              "transaction_id": "703e5c8221bf248d3afcd4170a37d6b4"
+            },
+            {
+              "code": "TRANSACTION_OMITTED",
+              "message": "补查交易并在分配或未分配中明确处置",
+              "transaction_id": "aa6287d1fef5dc574ea42d16b840a8af"
+            }
+          ]
+        },
+        "error": null
+      },
+      "submitted_plan": {
+        "orders": [
+          {
+            "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+            "receipt_ids": [
+              "aa6287d1fef5dc574ea42d16b840a8af"
+            ],
+            "refund_ids": [],
+            "pending_refund_ids": [
+              "703e5c8221bf248d3afcd4170a37d6b4"
+            ],
+            "review": false,
+            "review_reason": "",
+            "missing_fields": [],
+            "balance": {
+              "order_id": "3b50b6109aa5b7db4c695574ba4a4c41",
+              "expected_cents": 17185,
+              "received_cents": 17185,
+              "refunded_cents": 0,
+              "pending_refund_cents": 0,
+              "net_cents": 17185,
+              "collection_gap_cents": 0,
+              "net_vs_original_cents": 0,
+              "receipt_ids": [
+                "aa6287d1fef5dc574ea42d16b840a8af"
+              ],
+              "refund_ids": [],
+              "pending_refund_ids": [],
+              "evidence_event_ids": [
+                "0cc6da128a0b56d1f64725ef78d79d09"
+              ]
+            }
+          }
+        ],
+        "unallocated_transaction_ids": []
+      }
+    }
+  ],
+  "feedback_messages": [
+    {
+      "role": "user",
+      "content": "提交未通过核验。根据以下业务错误修正后重新提交。\n[{\"code\": \"PLAN_FIELDS\", \"message\": \"补齐逐单方案字段并移除未知字段\", \"index\": 0, \"required_fields\": [\"balance\", \"missing_fields\", \"order_id\", \"receipt_ids\", \"refund_ids\", \"review\", \"review_reason\"]}, {\"code\": \"ORDER_COVERAGE\", \"message\": \"按query_orders覆盖全部且仅范围内订单\", \"missing_order_ids\": [\"3b50b6109aa5b7db4c695574ba4a4c41\"], \"extra_order_ids\": []}, {\"code\": \"TRANSACTION_OMITTED\", \"message\": \"补查交易并在分配或未分配中明确处置\", \"transaction_id\": \"703e5c8221bf248d3afcd4170a37d6b4\"}, {\"code\": \"TRANSACTION_OMITTED\", \"message\": \"补查交易并在分配或未分配中明确处置\", \"transaction_id\": \"aa6287d1fef5dc574ea42d16b840a8af\"}]"
+    }
+  ],
+  "schema_diagnosis": [
+    {
+      "kind": "tool_validation",
+      "valid": true,
+      "extra_order_fields": [
+        []
+      ],
+      "refund_ids": [
+        [
+          "703e5c8221bf248d3afcd4170a37d6b4"
+        ]
+      ],
+      "pending_refund_ids": [
+        null
+      ]
+    },
+    {
+      "kind": "final_submission",
+      "valid": false,
+      "source": "final_json",
+      "extra_order_fields": [
+        [
+          "pending_refund_ids"
+        ]
+      ],
+      "refund_ids": [
+        []
+      ],
+      "pending_refund_ids": [
+        [
+          "703e5c8221bf248d3afcd4170a37d6b4"
+        ]
+      ]
+    },
+    {
+      "kind": "tool_validation",
+      "valid": false,
+      "extra_order_fields": [
+        [
+          "pending_refund_ids"
+        ]
+      ],
+      "refund_ids": [
+        []
+      ],
+      "pending_refund_ids": [
+        [
+          "703e5c8221bf248d3afcd4170a37d6b4"
+        ]
+      ]
+    },
+    {
+      "kind": "tool_validation",
+      "valid": false,
+      "extra_order_fields": [
+        [
+          "pending_refund_ids"
+        ]
+      ],
+      "refund_ids": [
+        []
+      ],
+      "pending_refund_ids": [
+        [
+          "703e5c8221bf248d3afcd4170a37d6b4"
+        ]
+      ]
+    }
+  ]
+}

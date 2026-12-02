@@ -1,4 +1,4 @@
-"""在本机 GPU 上运行 Qwen3 4bit Agent；不使用外部 API、不训练。"""
+"""在本机 GPU 上运行 Qwen3 4bit Agent；支持通过--adapter-dir加载SFT权重。"""
 import argparse
 from datetime import datetime
 import hashlib
@@ -47,11 +47,20 @@ def load_resume(directory, tasks, args, budget, rules):
         raise ValueError('续跑必须保持原切分、推理预算与费用配置')
     if Path(previous_args['model_dir']).resolve() != args.model_dir.resolve():
         raise ValueError('续跑必须使用原模型目录')
+    old_adapter = previous_args.get('adapter_dir')
+    new_adapter = getattr(args, 'adapter_dir', None)
+    if (str(Path(old_adapter).resolve()) if old_adapter else None) != (str(new_adapter.resolve()) if new_adapter else None):
+        raise ValueError('续跑必须使用相同适配器权重配置')
     if manifest['budget'] != asdict(budget) or manifest['task_ids'] != [t['task_id'] for t in tasks]:
         raise ValueError('续跑任务列表或调用预算与原批次不一致')
     results = json.loads((directory / 'traces.json').read_text(encoding='utf-8'))
     if not isinstance(results, list) or [r['task_id'] for r in results] != manifest['task_ids'][:len(results)]:
         raise ValueError('已有轨迹必须是原任务列表的有序前缀')
+    if new_adapter and results:
+        from sft_training import adapter_signature
+        checksum = adapter_signature(new_adapter)
+        if any(r.get('config', {}).get('backend', {}).get('adapter_sha256') != checksum for r in results):
+            raise ValueError('适配器内容已改变，拒绝混合不同权重的续跑')
     if len(results) >= len(tasks):
         raise ValueError('原批次已经处理全部任务，无需续跑')
     for result, task in zip(results, tasks):
@@ -90,6 +99,7 @@ def run_task(task, visible, split, rules, backend, budget):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--model-dir', type=Path, default=ROOT / 'models/Qwen3-4B-Instruct-2507')
+    parser.add_argument('--adapter-dir', type=Path, help='SFT导出的adapter目录；省略则使用基座')
     parser.add_argument('--split', choices=['train', 'val'], default='train')
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument('--task-id')
@@ -145,7 +155,8 @@ def main():
 
     try:
         print(f'加载本地模型：{args.model_dir.resolve()}', flush=True)
-        backend = LocalQwenBackend(args.model_dir, args.max_context, args.max_new_tokens)
+        adapter_options = {'adapter_dir': args.adapter_dir} if args.adapter_dir else {}
+        backend = LocalQwenBackend(args.model_dir, args.max_context, args.max_new_tokens, **adapter_options)
         status['phase'] = 'running'
         save()
         for index, task in enumerate(tasks[resumed_tasks:], resumed_tasks + 1):

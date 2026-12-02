@@ -1,0 +1,15 @@
+{
+  "pid": 73596,
+  "phase": "finished",
+  "split": "val",
+  "requested_tasks": 50,
+  "processed_tasks": 50,
+  "resumed_tasks": 0,
+  "started_at": "2026-11-28T10:21:48.982486+08:00",
+  "current_task_id": null,
+  "model_cleanup": {
+    "status": "closed",
+    "allocated_after_close_mib": 8.13
+  },
+  "finished_at": "2026-11-28T13:40:35.953795+08:00"
+}

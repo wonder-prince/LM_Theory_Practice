@@ -1,0 +1,70 @@
+{
+  "task_id": "bf813189fc6640c45b548696cc9b4219",
+  "baseline_errors": [
+    {
+      "tool": "find_match_candidates",
+      "arguments": {
+        "transaction_id": "f1602d97eee8e67fb03f1ab2b7cb4c2c"
+      },
+      "error": "TRANSACTION_UNAVAILABLE",
+      "transaction_argument_is_event_id": false,
+      "transaction_argument_is_known_transaction_id": false,
+      "transaction_argument_is_merchant_reference": true
+    },
+    {
+      "tool": "find_match_candidates",
+      "arguments": {
+        "transaction_id": "78350c90a16f49835a50fb96e6902222"
+      },
+      "error": "TRANSACTION_UNAVAILABLE",
+      "transaction_argument_is_event_id": false,
+      "transaction_argument_is_known_transaction_id": false,
+      "transaction_argument_is_merchant_reference": true
+    },
+    {
+      "tool": "find_match_candidates",
+      "arguments": {
+        "transaction_id": "ad0030a81ceba243f1a88dac905383a7"
+      },
+      "error": "TRANSACTION_UNAVAILABLE",
+      "transaction_argument_is_event_id": false,
+      "transaction_argument_is_known_transaction_id": false,
+      "transaction_argument_is_merchant_reference": true
+    },
+    {
+      "tool": "get_transaction_evidence",
+      "arguments": {
+        "transaction_id": "f1602d97eee8e67fb03f1ab2b7cb4c2c"
+      },
+      "error": "TRANSACTION_UNAVAILABLE",
+      "transaction_argument_is_event_id": false,
+      "transaction_argument_is_known_transaction_id": false,
+      "transaction_argument_is_merchant_reference": true
+    },
+    {
+      "tool": "get_transaction_evidence",
+      "arguments": {
+        "transaction_id": "78350c90a16f49835a50fb96e6902222"
+      },
+      "error": "TRANSACTION_UNAVAILABLE",
+      "transaction_argument_is_event_id": false,
+      "transaction_argument_is_known_transaction_id": false,
+      "transaction_argument_is_merchant_reference": true
+    },
+    {
+      "tool": "get_transaction_evidence",
+      "arguments": {
+        "transaction_id": "ad0030a81ceba243f1a88dac905383a7"
+      },
+      "error": "TRANSACTION_UNAVAILABLE",
+      "transaction_argument_is_event_id": false,
+      "transaction_argument_is_known_transaction_id": false,
+      "transaction_argument_is_merchant_reference": true
+    }
+  ],
+  "event_id_used_as_transaction_id_count": 0,
+  "sft_same_task_tool_errors": 0,
+  "sft_same_task_primary_result": "timeout, still graded failed",
+  "sft_same_task_canonical_plan_matches_reference": true,
+  "merchant_reference_used_as_transaction_id_count": 6
+}

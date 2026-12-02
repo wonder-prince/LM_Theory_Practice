@@ -1,0 +1,9 @@
+{
+  "adapter_matches_best_checkpoint": true,
+  "changed_since_epoch_2": true,
+  "sha256": {
+    "adapter/adapter_model.safetensors": "dc71bfc1985ea6304cd7992c9f431ef26331661f9ff9622f3ed5016a776c098b",
+    "checkpoint-168/adapter_model.safetensors": "dc71bfc1985ea6304cd7992c9f431ef26331661f9ff9622f3ed5016a776c098b",
+    "checkpoint-112/adapter_model.safetensors": "bca3ca5a6bf37f1a303155569e2635a1f3b60cacd422ef0a83a3ddaf18489e02"
+  }
+}

@@ -1,0 +1,5 @@
+# Python 3.11; CUDA torch must be installed first (see docs/SFT训练说明.md).
+# Reuse the verified inference stack; Trainer + PEFT need no TRL/datasets.
+-r requirements-gpu.txt
+torch==2.5.0
+peft==0.17.1

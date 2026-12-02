@@ -1,0 +1,213 @@
+{
+  "task_id": "bf813189fc6640c45b548696cc9b4219",
+  "primary_accuracy": 0.0,
+  "stop_reason": "timeout",
+  "last_validation_result": {
+    "ok": true,
+    "data": {
+      "valid": true,
+      "errors": [],
+      "balances": [
+        {
+          "order_id": "04399bab7aacceedb34e72ef4235236b",
+          "expected_cents": 15730,
+          "received_cents": 15730,
+          "refunded_cents": 5243,
+          "pending_refund_cents": 0,
+          "net_cents": 10487,
+          "collection_gap_cents": 0,
+          "net_vs_original_cents": 5243,
+          "receipt_ids": [
+            "3a21a64d65f4702d756acc9e53b047ae"
+          ],
+          "refund_ids": [
+            "8ebbadbb54fe4a9ae8bd626155fb16e2"
+          ],
+          "pending_refund_ids": [],
+          "evidence_event_ids": [
+            "47faba439f67f627d60c2fd6f49459f1",
+            "849ef3951fad61a0a9d279acb275d8a5"
+          ]
+        },
+        {
+          "order_id": "bfa04e0466136d37c1d991c5f9cec359",
+          "expected_cents": 15791,
+          "received_cents": 15791,
+          "refunded_cents": 0,
+          "pending_refund_cents": 0,
+          "net_cents": 15791,
+          "collection_gap_cents": 0,
+          "net_vs_original_cents": 0,
+          "receipt_ids": [
+            "3d6c419ec93ef577e239a17a4c7b29e1"
+          ],
+          "refund_ids": [],
+          "pending_refund_ids": [],
+          "evidence_event_ids": [
+            "768031509a091b44ffabdf30603d5afc"
+          ]
+        },
+        {
+          "order_id": "fefe384c5a9d630915a85cd9829481be",
+          "expected_cents": 12826,
+          "received_cents": 12826,
+          "refunded_cents": 0,
+          "pending_refund_cents": 0,
+          "net_cents": 12826,
+          "collection_gap_cents": 0,
+          "net_vs_original_cents": 0,
+          "receipt_ids": [
+            "d5ab81e00a7df71ebb03acdef33e8e36"
+          ],
+          "refund_ids": [],
+          "pending_refund_ids": [],
+          "evidence_event_ids": [
+            "d89f7a2149554dfcd8ca411be917b19c"
+          ]
+        }
+      ]
+    },
+    "error": null
+  },
+  "canonical_plan_before_report": {
+    "orders": [
+      {
+        "order_id": "04399bab7aacceedb34e72ef4235236b",
+        "receipt_ids": [
+          "3a21a64d65f4702d756acc9e53b047ae"
+        ],
+        "refund_ids": [
+          "8ebbadbb54fe4a9ae8bd626155fb16e2"
+        ],
+        "review": false,
+        "review_reason": "",
+        "missing_fields": [],
+        "balance": {
+          "order_id": "04399bab7aacceedb34e72ef4235236b",
+          "expected_cents": 15730,
+          "received_cents": 15730,
+          "refunded_cents": 5243,
+          "pending_refund_cents": 0,
+          "net_cents": 10487,
+          "collection_gap_cents": 0,
+          "net_vs_original_cents": 5243,
+          "receipt_ids": [
+            "3a21a64d65f4702d756acc9e53b047ae"
+          ],
+          "refund_ids": [
+            "8ebbadbb54fe4a9ae8bd626155fb16e2"
+          ],
+          "pending_refund_ids": [],
+          "evidence_event_ids": [
+            "47faba439f67f627d60c2fd6f49459f1",
+            "849ef3951fad61a0a9d279acb275d8a5"
+          ]
+        }
+      },
+      {
+        "order_id": "bfa04e0466136d37c1d991c5f9cec359",
+        "receipt_ids": [
+          "3d6c419ec93ef577e239a17a4c7b29e1"
+        ],
+        "refund_ids": [],
+        "review": false,
+        "review_reason": "",
+        "missing_fields": [],
+        "balance": {
+          "order_id": "bfa04e0466136d37c1d991c5f9cec359",
+          "expected_cents": 15791,
+          "received_cents": 15791,
+          "refunded_cents": 0,
+          "pending_refund_cents": 0,
+          "net_cents": 15791,
+          "collection_gap_cents": 0,
+          "net_vs_original_cents": 0,
+          "receipt_ids": [
+            "3d6c419ec93ef577e239a17a4c7b29e1"
+          ],
+          "refund_ids": [],
+          "pending_refund_ids": [],
+          "evidence_event_ids": [
+            "768031509a091b44ffabdf30603d5afc"
+          ]
+        }
+      },
+      {
+        "order_id": "fefe384c5a9d630915a85cd9829481be",
+        "receipt_ids": [
+          "d5ab81e00a7df71ebb03acdef33e8e36"
+        ],
+        "refund_ids": [],
+        "review": false,
+        "review_reason": "",
+        "missing_fields": [],
+        "balance": {
+          "order_id": "fefe384c5a9d630915a85cd9829481be",
+          "expected_cents": 12826,
+          "received_cents": 12826,
+          "refunded_cents": 0,
+          "pending_refund_cents": 0,
+          "net_cents": 12826,
+          "collection_gap_cents": 0,
+          "net_vs_original_cents": 0,
+          "receipt_ids": [
+            "d5ab81e00a7df71ebb03acdef33e8e36"
+          ],
+          "refund_ids": [],
+          "pending_refund_ids": [],
+          "evidence_event_ids": [
+            "d89f7a2149554dfcd8ca411be917b19c"
+          ]
+        }
+      }
+    ],
+    "unallocated_transaction_ids": []
+  },
+  "canonical_plan_reference_scores": {
+    "plan_exact_match": true,
+    "field_accuracy": 1.0,
+    "matched_fields": 35,
+    "total_fields": 35,
+    "order_coverage_exact": true,
+    "expected_order_ids": [
+      "04399bab7aacceedb34e72ef4235236b",
+      "bfa04e0466136d37c1d991c5f9cec359",
+      "fefe384c5a9d630915a85cd9829481be"
+    ],
+    "submitted_order_ids": [
+      "04399bab7aacceedb34e72ef4235236b",
+      "bfa04e0466136d37c1d991c5f9cec359",
+      "fefe384c5a9d630915a85cd9829481be"
+    ],
+    "orders": [
+      {
+        "order_id": "04399bab7aacceedb34e72ef4235236b",
+        "submitted": true,
+        "exact_match": true,
+        "matched_fields": 11,
+        "total_fields": 11,
+        "mismatches": []
+      },
+      {
+        "order_id": "bfa04e0466136d37c1d991c5f9cec359",
+        "submitted": true,
+        "exact_match": true,
+        "matched_fields": 11,
+        "total_fields": 11,
+        "mismatches": []
+      },
+      {
+        "order_id": "fefe384c5a9d630915a85cd9829481be",
+        "submitted": true,
+        "exact_match": true,
+        "matched_fields": 11,
+        "total_fields": 11,
+        "mismatches": []
+      }
+    ],
+    "unallocated_exact": true,
+    "expected_unallocated_transaction_ids": [],
+    "submitted_unallocated_transaction_ids": []
+  },
+  "note": "Auxiliary post-run diagnosis only. Timeout remains failed under the unchanged primary grading rule."
+}

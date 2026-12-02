@@ -1,0 +1,14 @@
+{
+  "phase": "finished",
+  "training_complete": true,
+  "pid": 77392,
+  "automatic_sleep_inhibited": true,
+  "global_step": 168,
+  "total_steps": 168,
+  "epoch": 3.0,
+  "peak_allocated_mib": 8991.14,
+  "latest_checkpoint": "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_qwen3_4b_20261128_run1\\checkpoint-168",
+  "formal_sft_complete": true,
+  "best_checkpoint": "D:\\All_ws\\LM_Theory_Practice\\End_project\\artifacts\\sft_qwen3_4b_20261128_run1\\checkpoint-168",
+  "finished_at": "2026-11-28T07:42:15.132608+08:00"
+}

@@ -1,0 +1,13 @@
+{
+  "baseline_directory": "artifacts\\qwen_gpu_val50_1000s_20261127_125739",
+  "core_checks": {
+    "agent_runtime.py": true,
+    "business_tools.py": true,
+    "evaluation.py": true,
+    "agent_cli.py": true,
+    "datasets/prepared/agent_visible/val/tasks.jsonl": true,
+    "datasets/prepared/agent_visible/rules.json": true
+  },
+  "environment_hashes_match": true,
+  "scope": "val50 development evaluation, not held-out test"
+}

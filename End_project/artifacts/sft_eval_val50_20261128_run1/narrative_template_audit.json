@@ -1,0 +1,29 @@
+{
+  "training_final_reports": 160,
+  "reports_using_phrase": 3,
+  "reports_without_original_id_query": 1,
+  "note": "String-match audit candidates require contextual review; this is not an automatic hallucination score.",
+  "candidates": [
+    {
+      "task_id": "53aeb1e2ad5d1dc4c137b2fa13af63e0",
+      "claim_lines": [
+        "- 按原交易号查询亦无退款事件。"
+      ],
+      "original_id_query_recorded": false
+    },
+    {
+      "task_id": "08e36b24e717319f898cad47e59ccbe5",
+      "claim_lines": [
+        "- 按订单号与按原交易号查询均无退款记录（成功 0 笔、pending 0 笔）。"
+      ],
+      "original_id_query_recorded": true
+    },
+    {
+      "task_id": "de10548f2aefee92172cd3c5dbdae33c",
+      "claim_lines": [
+        "- 按订单号与按原交易号查询均无退款记录；无 pending 退款。"
+      ],
+      "original_id_query_recorded": true
+    }
+  ]
+}

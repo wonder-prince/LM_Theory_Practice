@@ -1,0 +1,17 @@
+{
+  "python": "3.11.10 | packaged by Anaconda, Inc. | (main, Oct  3 2024, 07:22:26) [MSC v.1929 64 bit (AMD64)]",
+  "versions": {
+    "torch": "2.5.0+cu118",
+    "transformers": "4.55.4",
+    "peft": "0.17.1",
+    "accelerate": "1.10.1",
+    "bitsandbytes": "0.47.0",
+    "numpy": "1.24.4",
+    "langgraph": "1.2.24"
+  },
+  "baseline_core_versions_match": true,
+  "baseline_torch": "2.5.0+cu118",
+  "baseline_transformers": "4.55.4",
+  "baseline_bitsandbytes": "0.47.0",
+  "baseline_accelerate": "1.10.1"
+}

@@ -1,5 +1,8 @@
 .venv/
 .venv-gpu/
+.venv-sft/
+/datasets/sft/
+/artifacts/sft_*/
 /models/
 /artifacts/gpu_setup/
 .env
@@ -26,3 +29,14 @@ secrets/
 /artifacts/readable_trace_*/
 /artifacts/langgraph_smoke/
 /docs/项目交互与设计过程记录.docx
+
+# Publish selected SFT results; keep all model/checkpoint directories local.
+!/artifacts/sft_eval_val50_20261128_run1/
+!/artifacts/sft_qwen3_4b_20261128_run1/
+/artifacts/sft_qwen3_4b_20261128_run1/*/
+!/artifacts/sft_qwen3_4b_20261128_run1/source_snapshot/
+*.safetensors
+*.gguf
+*.bin
+*.pt
+*.pth
